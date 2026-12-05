@@ -1,0 +1,330 @@
+{
+ "ig": "https://ig.me/m/mad0a_",
+ "grad": {
+  "ar": "300 – 500 ألف",
+  "en": "300,000 – 500,000 IQD"
+ },
+ "reports": [
+  [
+   3,
+   6,
+   10
+  ],
+  [
+   7,
+   9,
+   15
+  ],
+  [
+   10,
+   15,
+   20
+  ],
+  [
+   16,
+   20,
+   25
+  ],
+  [
+   21,
+   25,
+   30
+  ],
+  [
+   26,
+   30,
+   35
+  ]
+ ],
+ "pres": [
+  [
+   2,
+   3,
+   10
+  ],
+  [
+   4,
+   6,
+   15
+  ],
+  [
+   7,
+   9,
+   20
+  ],
+  [
+   10,
+   14,
+   25
+  ],
+  [
+   15,
+   19,
+   30
+  ],
+  [
+   20,
+   25,
+   35
+  ]
+ ],
+ "svcs": [
+  {
+   "id": "research",
+   "ar": [
+    "بحوث التخرج",
+    "تنضيد بحث جاهز، أو شغل البحث كامل من الصفر."
+   ],
+   "en": [
+    "Graduation research",
+    "Typing a ready research, or the full research from scratch."
+   ],
+   "p": "grad"
+  },
+  {
+   "id": "report",
+   "ar": [
+    "التقارير",
+    "تقارير مرتبة ومنسقة من 3 إلى 30 صفحة."
+   ],
+   "en": [
+    "Reports",
+    "Well-formatted reports from 3 to 30 pages."
+   ],
+   "p": "from"
+  },
+  {
+   "id": "pres",
+   "ar": [
+    "العروض التقديمية",
+    "سلايدات بتصميم نظيف يناسب العرض قدام الأستاذ."
+   ],
+   "en": [
+    "Presentations",
+    "Clean slide designs ready to present in class."
+   ],
+   "p": "from"
+  },
+  {
+   "id": "type",
+   "ar": [
+    "التنضيد وتحويل خط اليد",
+    "نحوّل ملاحظاتك المكتوبة بخط اليد لملف مطبوع مرتب."
+   ],
+   "en": [
+    "Typing & handwriting",
+    "We turn your handwritten notes into a clean typed file."
+   ],
+   "p": "ask"
+  },
+  {
+   "id": "edu",
+   "ar": [
+    "الأعمال التعليمية والمدرسية",
+    "تصميم الملازم والمواد التعليمية للمدرسين والطلاب."
+   ],
+   "en": [
+    "Educational & school work",
+    "Designing study booklets and materials for teachers and students."
+   ],
+   "p": "ask"
+  },
+  {
+   "id": "cv",
+   "ar": [
+    "السير الذاتية CV",
+    "سيرة ذاتية احترافية بالعربي أو الإنكليزي."
+   ],
+   "en": [
+    "CVs",
+    "A professional CV in Arabic or English."
+   ],
+   "p": "ask"
+  },
+  {
+   "id": "inv",
+   "ar": [
+    "دعوات المناسبات",
+    "دعوات تخرج وأعراس ومناسبات بتصميم أنيق."
+   ],
+   "en": [
+    "Event invitations",
+    "Elegant invitations for graduations, weddings and events."
+   ],
+   "p": "ask"
+  }
+ ],
+ "works": {
+  "research": [],
+  "report": [
+   {
+    "t": "doc",
+    "ar": "طريقة القوى",
+    "en": "Force Method",
+    "far": "هندسة",
+    "fen": "Engineering",
+    "lang": "EN",
+    "pages": [
+     "works/r1-1.jpg",
+     "works/r1-2.jpg",
+     "works/r1-3.jpg",
+     "works/r1-4.jpg",
+     "works/r1-5.jpg",
+     "works/r1-6.jpg",
+     "works/r1-7.jpg"
+    ]
+   },
+   {
+    "t": "doc",
+    "ar": "تحليل المواد الإنشائية في المباني المجاورة",
+    "en": "Construction Materials Field Study",
+    "far": "هندسة البناء",
+    "fen": "Construction Eng.",
+    "lang": "AR",
+    "pages": [
+     "works/r2-1.jpg",
+     "works/r2-2.jpg",
+     "works/r2-3.jpg",
+     "works/r2-4.jpg",
+     "works/r2-5.jpg",
+     "works/r2-6.jpg",
+     "works/r2-7.jpg",
+     "works/r2-8.jpg"
+    ]
+   },
+   {
+    "t": "doc",
+    "ar": "ظاهرة الطرف الشبحي",
+    "en": "Phantom Limb Phenomena",
+    "far": "الطب الحياتي",
+    "fen": "Biomedical Eng.",
+    "lang": "EN",
+    "pages": [
+     "works/r3-1.jpg",
+     "works/r3-2.jpg",
+     "works/r3-3.jpg",
+     "works/r3-4.jpg",
+     "works/r3-5.jpg",
+     "works/r3-6.jpg",
+     "works/r3-7.jpg",
+     "works/r3-8.jpg",
+     "works/r3-9.jpg",
+     "works/r3-10.jpg"
+    ]
+   },
+   {
+    "t": "doc",
+    "ar": "جريمة تجفيف الأهوار في العراق",
+    "en": "Draining of the Iraqi Marshes",
+    "far": "إدارة واقتصاد",
+    "fen": "Admin & Economics",
+    "lang": "AR",
+    "pages": [
+     "works/r4-1.jpg",
+     "works/r4-2.jpg",
+     "works/r4-3.jpg",
+     "works/r4-4.jpg",
+     "works/r4-5.jpg"
+    ]
+   }
+  ],
+  "pres": [
+   {
+    "t": "deck",
+    "ar": "معمارية التخزين الرقمي",
+    "en": "The Architecture of Digital Storage",
+    "far": "فيزياء وإلكترونيات",
+    "fen": "Physics & Electronics",
+    "lang": "EN",
+    "pages": [
+     "works/p1-1.jpg",
+     "works/p1-2.jpg",
+     "works/p1-3.jpg",
+     "works/p1-4.jpg",
+     "works/p1-5.jpg",
+     "works/p1-6.jpg",
+     "works/p1-7.jpg",
+     "works/p1-8.jpg",
+     "works/p1-9.jpg",
+     "works/p1-10.jpg",
+     "works/p1-11.jpg",
+     "works/p1-12.jpg",
+     "works/p1-13.jpg",
+     "works/p1-14.jpg",
+     "works/p1-15.jpg"
+    ]
+   },
+   {
+    "t": "deck",
+    "ar": "التحكم التنبؤي المعزز بالذكاء الاصطناعي",
+    "en": "AI-Enhanced Model Predictive Control",
+    "far": "هندسة التحكم",
+    "fen": "Control Eng.",
+    "lang": "EN",
+    "pages": [
+     "works/p2-1.jpg",
+     "works/p2-2.jpg",
+     "works/p2-3.jpg",
+     "works/p2-4.jpg",
+     "works/p2-5.jpg",
+     "works/p2-6.jpg",
+     "works/p2-7.jpg",
+     "works/p2-8.jpg",
+     "works/p2-9.jpg",
+     "works/p2-10.jpg",
+     "works/p2-11.jpg"
+    ]
+   },
+   {
+    "t": "deck",
+    "ar": "أنظمة التشغيل: التعريف والأهداف والأنواع",
+    "en": "Operating Systems: Definitions, Goals & Types",
+    "far": "حاسبات",
+    "fen": "Computer Science",
+    "lang": "EN",
+    "pages": [
+     "works/p3-1.jpg",
+     "works/p3-2.jpg",
+     "works/p3-3.jpg",
+     "works/p3-4.jpg",
+     "works/p3-5.jpg",
+     "works/p3-6.jpg",
+     "works/p3-7.jpg",
+     "works/p3-8.jpg",
+     "works/p3-9.jpg",
+     "works/p3-10.jpg",
+     "works/p3-11.jpg"
+    ]
+   },
+   {
+    "t": "deck",
+    "ar": "القيم الذاتية في تحسين التعلم العميق",
+    "en": "Eigenvalues in Deep Learning Optimization",
+    "far": "ذكاء اصطناعي",
+    "fen": "AI & Mathematics",
+    "lang": "EN",
+    "pages": [
+     "works/p4-1.jpg",
+     "works/p4-2.jpg",
+     "works/p4-3.jpg",
+     "works/p4-4.jpg",
+     "works/p4-5.jpg",
+     "works/p4-6.jpg",
+     "works/p4-7.jpg",
+     "works/p4-8.jpg",
+     "works/p4-9.jpg",
+     "works/p4-10.jpg",
+     "works/p4-11.jpg",
+     "works/p4-12.jpg",
+     "works/p4-13.jpg",
+     "works/p4-14.jpg",
+     "works/p4-15.jpg"
+    ]
+   }
+  ],
+  "type": [],
+  "edu": [],
+  "cv": [],
+  "inv": []
+ }
+}

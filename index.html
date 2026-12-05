@@ -10,8 +10,11 @@
 <meta property="og:url" content="https://mad009a.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#00142d">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/apple.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مدى"><meta name="mobile-web-app-capable" content="yes">
+
 <title>مدى | خدمات طلابية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -335,18 +338,15 @@ footer .brand{color:#fff;font-size:18px}footer .brand img{width:28px}
 <div class="dk" id="dk" hidden role="dialog" aria-modal="true" aria-labelledby="dkT"><div class="dkh"><h3 id="dkT"></h3><span class="n" id="dkN" dir="ltr"></span><button class="lbx" id="dkX" type="button" aria-label="إغلاق">×</button></div><div><div class="segs" id="dkS"></div><div class="dkst" id="dkSt" style="height:calc(100vh - 230px)"></div></div><div class="dkc"><button type="button" id="dkP" aria-label="السابق"><svg class="ar" width="22" height="22" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="pp" id="dkPP" aria-label=""></button><button type="button" id="dkNx" aria-label="التالي"><svg class="ar" width="22" height="22" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="thm" id="dkTh"></div></div>
 <footer>
   <a class="brand" href="#top"><img src="logo.png" alt=""><span data-t="brand">مدى</span></a>
-  <span data-t="foot">مدى للخدمات الطلابية</span>
+  <span data-t="foot" id="foot" style="cursor:default;user-select:none">مدى للخدمات الطلابية</span>
 </footer>
 
 <script>
 {
-const IG='https://ig.me/m/mad0a_';
 const K=n=>n+(n===1?'':'');
 const tx={
-ar:{brand:'مدى',nServices:'خدماتنا',nPrices:'الأسعار',nWork:'أعمالنا',nOrder:'طريقة الطلب',heroKick:'خدمات طلابية وتعليمية',heroTitle:'مدى',heroSub:'شغلك الجامعي، مرتب وجاهز بالوقت',heroP:'بحوث تخرج، تقارير، عروض تقديمية، تنضيد وتحويل خط اليد، ملازم، سير ذاتية ودعوات. أسعار واضحة وتسليم مرتب.',ctaOrder:'اطلب عبر انستغرام',ctaPrices:'شوف الأسعار',svcTitle:'خدماتنا',svcLead:'كل اللي تحتاجه بالدراسة بمكان واحد، من التقرير الصغير لبحث التخرج الكامل.',prTitle:'الأسعار',prLead:'الأسعار بالدينار العراقي وتعتمد على عدد الصفحات أو السلايدات.',repT:'التقارير',repS:'حسب عدد الصفحات',preT:'العروض التقديمية',preS:'حسب عدد السلايدات',gradT:'بحوث التخرج',gradP:'نوعين حسب حاجتك',gradA:'تنضيد بحث جاهز',gradAP:'نفس أسعار تنضيد التقارير حسب عدد الصفحات',gradB:'بحث من الصفر',gradBP:'السعر النهائي حسب الاختصاص وعدد الفصول',gradBPrice:'300 – 500 ألف',prNote:'باقي الخدمات (التنضيد وتحويل خط اليد، الملازم، السير الذاتية، الدعوات) سعرها حسب الطلب، راسلنا ونحدد لك السعر.',wkTitle:'أعمالنا السابقة',wkLead:'نماذج من شغلنا لكل خدمة.',ordTitle:'شلون تطلب؟',s1:'راسلنا على انستغرام',s1p:'اكتب نوع الخدمة والموضوع.',s2:'حدد التفاصيل',s2p:'عدد الصفحات أو السلايدات، وموعد التسليم.',s3:'استلم شغلك',s3p:'نرسلك الملف جاهز ومرتب بالوقت المتفق عليه.',igT:'جاهزين نشتغل على طلبك',igP:'دز لنا رسالة على انستغرام وخلّي الباقي علينا.',foot:'مدى للخدمات الطلابية',lang:'English',pages:'صفحة',slides:'سلايد',from:'من',to:'إلى',k:'ألف',soon:'النموذج ينضاف قريباً',play:'تشغيل',pause:'إيقاف',view:'تصفح التقرير',sample:'نموذج',ask:'السعر حسب الطلب',fromP:'من 10 آلاف'},
-en:{brand:'MADA',nServices:'Services',nPrices:'Prices',nWork:'Our work',nOrder:'How to order',heroKick:'Student & academic services',heroTitle:'MADA',heroSub:'Your university work, polished and on time',heroP:'Graduation research, reports, presentations, typing and handwriting conversion, study booklets, CVs and invitations. Clear prices, tidy delivery.',ctaOrder:'Order on Instagram',ctaPrices:'See prices',svcTitle:'Our services',svcLead:'Everything you need for your studies in one place, from a short report to a full graduation project.',prTitle:'Prices',prLead:'Prices are in Iraqi dinars and depend on the number of pages or slides.',repT:'Reports',repS:'By number of pages',preT:'Presentations',preS:'By number of slides',gradT:'Graduation research',gradP:'Two options, depending on what you need',gradA:'Typing a ready research',gradAP:'Same as report typing prices, by page count',gradB:'Research from scratch',gradBP:'Final price depends on the field and number of chapters',gradBPrice:'300,000 – 500,000 IQD',prNote:'Other services (typing and handwriting conversion, booklets, CVs, invitations) are priced per request. Message us for a quote.',wkTitle:'Previous work',wkLead:'Samples of our work for each service.',ordTitle:'How to order',s1:'Message us on Instagram',s1p:'Tell us the service and the topic.',s2:'Set the details',s2p:'Number of pages or slides, and your deadline.',s3:'Get your work',s3p:'We send you the finished file on the agreed date.',igT:'Ready to work on your order',igP:'Send us a message on Instagram and leave the rest to us.',foot:'MADA Student Services',lang:'العربية',pages:'pages',slides:'slides',from:'',to:'–',k:',000 IQD',soon:'Sample coming soon',play:'Play',pause:'Pause',view:'View report',sample:'Sample',ask:'Price on request',fromP:'From 10,000 IQD'}};
-const reports=[[3,6,10],[7,9,15],[10,15,20],[16,20,25],[21,25,30],[26,30,35]];
-const pres=[[2,3,10],[4,6,15],[7,9,20],[10,14,25],[15,19,30],[20,25,35]];
+ar:{brand:'مدى',nServices:'خدماتنا',nPrices:'الأسعار',nWork:'أعمالنا',nOrder:'طريقة الطلب',heroKick:'خدمات طلابية وتعليمية',heroTitle:'مدى',heroSub:'شغلك الجامعي، مرتب وجاهز بالوقت',heroP:'بحوث تخرج، تقارير، عروض تقديمية، تنضيد وتحويل خط اليد، ملازم، سير ذاتية ودعوات. أسعار واضحة وتسليم مرتب.',ctaOrder:'اطلب عبر انستغرام',ctaPrices:'شوف الأسعار',svcTitle:'خدماتنا',svcLead:'كل اللي تحتاجه بالدراسة بمكان واحد، من التقرير الصغير لبحث التخرج الكامل.',prTitle:'الأسعار',prLead:'الأسعار بالدينار العراقي وتعتمد على عدد الصفحات أو السلايدات.',repT:'التقارير',repS:'حسب عدد الصفحات',preT:'العروض التقديمية',preS:'حسب عدد السلايدات',gradT:'بحوث التخرج',gradP:'نوعين حسب حاجتك',gradA:'تنضيد بحث جاهز',gradAP:'نفس أسعار تنضيد التقارير حسب عدد الصفحات',gradB:'بحث من الصفر',gradBP:'السعر النهائي حسب الاختصاص وعدد الفصول',gradBPrice:'300 – 500 ألف',prNote:'باقي الخدمات (التنضيد وتحويل خط اليد، الملازم، السير الذاتية، الدعوات) سعرها حسب الطلب، راسلنا ونحدد لك السعر.',wkTitle:'أعمالنا السابقة',wkLead:'نماذج من شغلنا لكل خدمة.',ordTitle:'شلون تطلب؟',s1:'راسلنا على انستغرام',s1p:'اكتب نوع الخدمة والموضوع.',s2:'حدد التفاصيل',s2p:'عدد الصفحات أو السلايدات، وموعد التسليم.',s3:'استلم شغلك',s3p:'نرسلك الملف جاهز ومرتب بالوقت المتفق عليه.',igT:'جاهزين نشتغل على طلبك',igP:'دز لنا رسالة على انستغرام وخلّي الباقي علينا.',foot:'مدى للخدمات الطلابية',lang:'English',pages:'صفحة',slides:'سلايد',from:'من',to:'إلى',k:'ألف',soon:'النموذج ينضاف قريباً',play:'تشغيل',pause:'إيقاف',view:'تصفح النموذج',viewImg:'عرض التصميم',sample:'نموذج',ask:'السعر حسب الطلب',fromP:'من 10 آلاف'},
+en:{brand:'MADA',nServices:'Services',nPrices:'Prices',nWork:'Our work',nOrder:'How to order',heroKick:'Student & academic services',heroTitle:'MADA',heroSub:'Your university work, polished and on time',heroP:'Graduation research, reports, presentations, typing and handwriting conversion, study booklets, CVs and invitations. Clear prices, tidy delivery.',ctaOrder:'Order on Instagram',ctaPrices:'See prices',svcTitle:'Our services',svcLead:'Everything you need for your studies in one place, from a short report to a full graduation project.',prTitle:'Prices',prLead:'Prices are in Iraqi dinars and depend on the number of pages or slides.',repT:'Reports',repS:'By number of pages',preT:'Presentations',preS:'By number of slides',gradT:'Graduation research',gradP:'Two options, depending on what you need',gradA:'Typing a ready research',gradAP:'Same as report typing prices, by page count',gradB:'Research from scratch',gradBP:'Final price depends on the field and number of chapters',gradBPrice:'300,000 – 500,000 IQD',prNote:'Other services (typing and handwriting conversion, booklets, CVs, invitations) are priced per request. Message us for a quote.',wkTitle:'Previous work',wkLead:'Samples of our work for each service.',ordTitle:'How to order',s1:'Message us on Instagram',s1p:'Tell us the service and the topic.',s2:'Set the details',s2p:'Number of pages or slides, and your deadline.',s3:'Get your work',s3p:'We send you the finished file on the agreed date.',igT:'Ready to work on your order',igP:'Send us a message on Instagram and leave the rest to us.',foot:'MADA Student Services',lang:'العربية',pages:'pages',slides:'slides',from:'',to:'–',k:',000 IQD',soon:'Sample coming soon',play:'Play',pause:'Pause',view:'View sample',viewImg:'View design',sample:'Sample',ask:'Price on request',fromP:'From 10,000 IQD'}};
 const ico={
 research:'<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/>',
 report:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
@@ -355,27 +355,11 @@ type:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
 edu:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
 cv:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 17c1-2 7-2 8 0"/>',
 inv:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>'};
-const svcs=[
-{id:'research',ar:['بحوث التخرج','تنضيد بحث جاهز، أو شغل البحث كامل من الصفر.'],en:['Graduation research','Typing a ready research, or the full research from scratch.'],p:'grad'},
-{id:'report',ar:['التقارير','تقارير مرتبة ومنسقة من 3 إلى 30 صفحة.'],en:['Reports','Well-formatted reports from 3 to 30 pages.'],p:'from'},
-{id:'pres',ar:['العروض التقديمية','سلايدات بتصميم نظيف يناسب العرض قدام الأستاذ.'],en:['Presentations','Clean slide designs ready to present in class.'],p:'from'},
-{id:'type',ar:['التنضيد وتحويل خط اليد','نحوّل ملاحظاتك المكتوبة بخط اليد لملف مطبوع مرتب.'],en:['Typing & handwriting','We turn your handwritten notes into a clean typed file.'],p:'ask'},
-{id:'edu',ar:['الأعمال التعليمية والمدرسية','تصميم الملازم والمواد التعليمية للمدرسين والطلاب.'],en:['Educational & school work','Designing study booklets and materials for teachers and students.'],p:'ask'},
-{id:'cv',ar:['السير الذاتية CV','سيرة ذاتية احترافية بالعربي أو الإنكليزي.'],en:['CVs','A professional CV in Arabic or English.'],p:'ask'},
-{id:'inv',ar:['دعوات المناسبات','دعوات تخرج وأعراس ومناسبات بتصميم أنيق.'],en:['Event invitations','Elegant invitations for graduations, weddings and events.'],p:'ask'}];
-// أعمال سابقة: ضيف الصور هنا لاحقاً (img: 'works/report-1.jpg')
-const R=(id,n,ar,en,far,fen,lang)=>({img:`works/${id}-1.jpg`,pages:Array.from({length:n},(_,i)=>`works/${id}-${i+1}.jpg`),n,ar,en,far,fen,lang});
-const D=(id,n,ar,en,far,fen)=>({deck:true,id,img:`works/${id}-1.jpg`,pages:Array.from({length:n},(_,i)=>`works/${id}-${i+1}.jpg`),n,ar,en,far,fen,lang:'EN'});
-const works={research:[],report:[
-R('r1',7,'طريقة القوى','Force Method','هندسة','Engineering','EN'),
-R('r2',8,'تحليل المواد الإنشائية في المباني المجاورة','Construction Materials Field Study','هندسة البناء','Construction Eng.','AR'),
-R('r3',10,'ظاهرة الطرف الشبحي','Phantom Limb Phenomena','الطب الحياتي','Biomedical Eng.','EN'),
-R('r4',5,'جريمة تجفيف الأهوار في العراق','Draining of the Iraqi Marshes','إدارة واقتصاد','Admin & Economics','AR')],
-pres:[
-D('p1',15,'معمارية التخزين الرقمي','The Architecture of Digital Storage','فيزياء وإلكترونيات','Physics & Electronics'),
-D('p2',11,'التحكم التنبؤي المعزز بالذكاء الاصطناعي','AI-Enhanced Model Predictive Control','هندسة التحكم','Control Eng.'),
-D('p3',11,'أنظمة التشغيل: التعريف والأهداف والأنواع','Operating Systems: Definitions, Goals & Types','حاسبات','Computer Science'),
-D('p4',15,'القيم الذاتية في تحسين التعلم العميق','Eigenvalues in Deep Learning Optimization','ذكاء اصطناعي','AI & Mathematics')],type:[],edu:[],cv:[],inv:[]};
+const C0={"ig":"https://ig.me/m/mad0a_","grad":{"ar":"300 – 500 ألف","en":"300,000 – 500,000 IQD"},"reports":[[3,6,10],[7,9,15],[10,15,20],[16,20,25],[21,25,30],[26,30,35]],"pres":[[2,3,10],[4,6,15],[7,9,20],[10,14,25],[15,19,30],[20,25,35]],"svcs":[{"id":"research","ar":["بحوث التخرج","تنضيد بحث جاهز، أو شغل البحث كامل من الصفر."],"en":["Graduation research","Typing a ready research, or the full research from scratch."],"p":"grad"},{"id":"report","ar":["التقارير","تقارير مرتبة ومنسقة من 3 إلى 30 صفحة."],"en":["Reports","Well-formatted reports from 3 to 30 pages."],"p":"from"},{"id":"pres","ar":["العروض التقديمية","سلايدات بتصميم نظيف يناسب العرض قدام الأستاذ."],"en":["Presentations","Clean slide designs ready to present in class."],"p":"from"},{"id":"type","ar":["التنضيد وتحويل خط اليد","نحوّل ملاحظاتك المكتوبة بخط اليد لملف مطبوع مرتب."],"en":["Typing & handwriting","We turn your handwritten notes into a clean typed file."],"p":"ask"},{"id":"edu","ar":["الأعمال التعليمية والمدرسية","تصميم الملازم والمواد التعليمية للمدرسين والطلاب."],"en":["Educational & school work","Designing study booklets and materials for teachers and students."],"p":"ask"},{"id":"cv","ar":["السير الذاتية CV","سيرة ذاتية احترافية بالعربي أو الإنكليزي."],"en":["CVs","A professional CV in Arabic or English."],"p":"ask"},{"id":"inv","ar":["دعوات المناسبات","دعوات تخرج وأعراس ومناسبات بتصميم أنيق."],"en":["Event invitations","Elegant invitations for graduations, weddings and events."],"p":"ask"}],"works":{"research":[],"report":[{"t":"doc","ar":"طريقة القوى","en":"Force Method","far":"هندسة","fen":"Engineering","lang":"EN","pages":["works/r1-1.jpg","works/r1-2.jpg","works/r1-3.jpg","works/r1-4.jpg","works/r1-5.jpg","works/r1-6.jpg","works/r1-7.jpg"]},{"t":"doc","ar":"تحليل المواد الإنشائية في المباني المجاورة","en":"Construction Materials Field Study","far":"هندسة البناء","fen":"Construction Eng.","lang":"AR","pages":["works/r2-1.jpg","works/r2-2.jpg","works/r2-3.jpg","works/r2-4.jpg","works/r2-5.jpg","works/r2-6.jpg","works/r2-7.jpg","works/r2-8.jpg"]},{"t":"doc","ar":"ظاهرة الطرف الشبحي","en":"Phantom Limb Phenomena","far":"الطب الحياتي","fen":"Biomedical Eng.","lang":"EN","pages":["works/r3-1.jpg","works/r3-2.jpg","works/r3-3.jpg","works/r3-4.jpg","works/r3-5.jpg","works/r3-6.jpg","works/r3-7.jpg","works/r3-8.jpg","works/r3-9.jpg","works/r3-10.jpg"]},{"t":"doc","ar":"جريمة تجفيف الأهوار في العراق","en":"Draining of the Iraqi Marshes","far":"إدارة واقتصاد","fen":"Admin & Economics","lang":"AR","pages":["works/r4-1.jpg","works/r4-2.jpg","works/r4-3.jpg","works/r4-4.jpg","works/r4-5.jpg"]}],"pres":[{"t":"deck","ar":"معمارية التخزين الرقمي","en":"The Architecture of Digital Storage","far":"فيزياء وإلكترونيات","fen":"Physics & Electronics","lang":"EN","pages":["works/p1-1.jpg","works/p1-2.jpg","works/p1-3.jpg","works/p1-4.jpg","works/p1-5.jpg","works/p1-6.jpg","works/p1-7.jpg","works/p1-8.jpg","works/p1-9.jpg","works/p1-10.jpg","works/p1-11.jpg","works/p1-12.jpg","works/p1-13.jpg","works/p1-14.jpg","works/p1-15.jpg"]},{"t":"deck","ar":"التحكم التنبؤي المعزز بالذكاء الاصطناعي","en":"AI-Enhanced Model Predictive Control","far":"هندسة التحكم","fen":"Control Eng.","lang":"EN","pages":["works/p2-1.jpg","works/p2-2.jpg","works/p2-3.jpg","works/p2-4.jpg","works/p2-5.jpg","works/p2-6.jpg","works/p2-7.jpg","works/p2-8.jpg","works/p2-9.jpg","works/p2-10.jpg","works/p2-11.jpg"]},{"t":"deck","ar":"أنظمة التشغيل: التعريف والأهداف والأنواع","en":"Operating Systems: Definitions, Goals & Types","far":"حاسبات","fen":"Computer Science","lang":"EN","pages":["works/p3-1.jpg","works/p3-2.jpg","works/p3-3.jpg","works/p3-4.jpg","works/p3-5.jpg","works/p3-6.jpg","works/p3-7.jpg","works/p3-8.jpg","works/p3-9.jpg","works/p3-10.jpg","works/p3-11.jpg"]},{"t":"deck","ar":"القيم الذاتية في تحسين التعلم العميق","en":"Eigenvalues in Deep Learning Optimization","far":"ذكاء اصطناعي","fen":"AI & Mathematics","lang":"EN","pages":["works/p4-1.jpg","works/p4-2.jpg","works/p4-3.jpg","works/p4-4.jpg","works/p4-5.jpg","works/p4-6.jpg","works/p4-7.jpg","works/p4-8.jpg","works/p4-9.jpg","works/p4-10.jpg","works/p4-11.jpg","works/p4-12.jpg","works/p4-13.jpg","works/p4-14.jpg","works/p4-15.jpg"]}],"type":[],"edu":[],"cv":[],"inv":[]}};
+let C,IG,reports,pres,svcs,works;
+const norm=w=>Object.assign(w,{deck:w.t==='deck',img:w.pages[0],n:w.pages.length,lang:w.lang||''});
+function apply(c){C=c;IG=c.ig;reports=c.reports;pres=c.pres;svcs=c.svcs;works=c.works;for(const k in works)works[k].forEach(norm);for(const s of svcs)if(!works[s.id])works[s.id]=[]}
+apply(JSON.parse(JSON.stringify(C0)));
 let L='ar',cur='report';
 try{L=localStorage.getItem('mada-lang')||'ar'}catch(e){}
 const $=s=>document.querySelector(s);
@@ -383,25 +367,27 @@ const t=k=>tx[L][k];
 const num=n=>L==='ar'?n.toLocaleString('ar-IQ'):n;
 const price=n=>L==='ar'?`${n} ${t('k')}`:`${n}${t('k')}`;
 const row=(a,b,v,u)=>`<tr><td>${L==='ar'?`من ${a} إلى ${b}`:`${a}–${b}`} ${t(u)}</td><td>${price(v)}</td></tr>`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
   document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
   document.title=L==='ar'?'مدى | خدمات طلابية':'MADA | Student Services';
   document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v)e.textContent=v});
   $('#lang').textContent=t('lang');
-  const ch=svcs.map(s=>`<li>${s[L][0]}</li>`).join('');$('#chips').innerHTML=ch+ch;
+  document.querySelectorAll('a.ig').forEach(a=>a.href=IG);
+  if(C.grad)document.querySelectorAll('[data-t=gradBPrice]').forEach(e=>e.textContent=C.grad[L]||e.textContent);
+  const ch=svcs.map(s=>`<li>${esc(s[L][0])}</li>`).join('');$('#chips').innerHTML=ch+ch;
   for(const id of ['heroSub']){const e=document.querySelector(`[data-t=${id}]`);e.innerHTML=t(id).split(' ').map((w,i)=>`<span class="hw" style="--i:${i}">${w}</span>`).join(' ')}
-  $('#svcGrid').innerHTML=svcs.map(s=>`<article class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ico[s.id]}</svg></div><h3>${s[L][0]}</h3><p>${s[L][1]}</p><span class="pr">${s.p==='from'?t('fromP'):s.p==='grad'?(L==='ar'?'من 10 آلاف إلى 500 ألف':'10,000 – 500,000 IQD'):t('ask')}</span></article>`).join('');
+  $('#svcGrid').innerHTML=svcs.map(s=>`<article class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ico[s.id]}</svg></div><h3>${esc(s[L][0])}</h3><p>${esc(s[L][1])}</p><span class="pr">${s.pr&&s.pr[L]?esc(s.pr[L]):s.p==='from'?t('fromP'):s.p==='grad'?(L==='ar'?'من 10 آلاف إلى '+esc(C.grad.ar.split('–').pop().trim()):'10,000 – '+esc(C.grad.en.split('–').pop().trim())):t('ask')}</span></article>`).join('');
   $('#repBody').innerHTML=reports.map(r=>row(r[0],r[1],r[2],'pages')).join('');
   $('#preBody').innerHTML=pres.map(r=>row(r[0],r[1],r[2],'slides')).join('');
-  $('#tabs').innerHTML=svcs.map(s=>`<button class="tab" role="tab" type="button" data-id="${s.id}" aria-selected="${s.id===cur}">${s[L][0]}</button>`).join('');
+  $('#tabs').innerHTML=svcs.map(s=>`<button class="tab" role="tab" type="button" data-id="${s.id}" aria-selected="${s.id===cur}">${esc(s[L][0])}</button>`).join('');
   renderWorks();
 }
 function renderWorks(){
-  const list=works[cur],wide=cur==='pres';
-  const items=[0,1,2,3].map(i=>list[i]);
-  $('#works').innerHTML=items.map((w,i)=>w?(w.deck?`<button class="wk full wide deckc" type="button" data-i="${i}"><div class="th"><div class="cyc">${w.pages.map((src,k)=>`<img ${k?'data-src':'src'}="${src}" alt="" class="${k?'':'on'}">`).join('')}</div><span class="play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="cnt">${w.n} ${t('slides')}</span><i class="bar2"></i></div><div class="cap">${w[L]}<small>${L==='ar'?w.far:w.fen} · ${w.n} ${t('slides')}</small></div></button>`:`<button class="wk full${wide?' wide':''}" type="button" data-i="${i}"><div class="th"><img src="${w.img}" alt="${w[L]}" loading="lazy"><span class="open">${t('view')}</span></div><div class="cap">${w[L]}<small>${L==='ar'?w.far:w.fen} · ${w.n} ${t('pages')} · ${w.lang}</small></div></button>`):`<div class="wk${wide?' wide':''}"><div class="th">${t('soon')}</div><div class="cap">${t('sample')} ${i+1}</div></div>`).join('');
+  const list=works[cur]||[],n=Math.max(4,list.length);
+  const meta=w=>[L==='ar'?w.far:w.fen,w.t==='img'?'':`${w.n} ${t(w.deck?'slides':'pages')}`,w.deck||w.t==='img'?'':w.lang].filter(Boolean).map(esc).join(' · ');
+  $('#works').innerHTML=Array.from({length:n},(_,i)=>list[i]).map((w,i)=>w?(w.deck?`<button class="wk full wide deckc" type="button" data-i="${i}"><div class="th"><div class="cyc"><img src="${esc(w.img)}" alt="" class="on" loading="lazy"></div><span class="play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="cnt">${w.n} ${t('slides')}</span></div><div class="cap">${esc(w[L])}<small>${meta(w)}</small></div></button>`:`<button class="wk full" type="button" data-i="${i}"><div class="th"><img src="${esc(w.img)}" alt="${esc(w[L])}" loading="lazy"><span class="open">${t(w.t==='img'?'viewImg':'view')}</span></div><div class="cap">${esc(w[L])}<small>${meta(w)}</small></div></button>`):`<div class="wk${cur==='pres'?' wide':''}"><div class="th">${t('soon')}</div><div class="cap">${t('sample')} ${i+1}</div></div>`).join('');
 }
-document.querySelectorAll('a.ig').forEach(a=>a.href=IG);
 $('#lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('mada-lang',L)}catch(e){}render()});
 $('#works').addEventListener('click',e=>{const b=e.target.closest('.wk.full');if(!b)return;const w=works[cur][+b.dataset.i];if(w.deck){openDeck(w);return}$('#lbT').textContent=w[L];$('#lbP').innerHTML=w.pages.map((src,i)=>`<img src="${src}" alt="${i+1}" loading="lazy">`).join('');$('#lb').hidden=false;document.body.style.overflow='hidden';$('#lbX').focus()});
 const closeLb=()=>{$('#lb').hidden=true;document.body.style.overflow='';$('#lbP').innerHTML=''};
@@ -409,6 +395,8 @@ $('#lbX').addEventListener('click',closeLb);$('#lb').addEventListener('click',e=
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closeLb()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.id===cur));renderWorks()});
 render();
+window.MADA={get C(){return C},C0,apply,render,get cur(){return cur}};
+fetch('content.json?x='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&!document.body.classList.contains('editing')){apply(j);render()}}).catch(()=>{});
 
 {let DUR=4200;const dk=$('#dk'),st=$('#dkSt'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let D=null,i=0,tm=null,playing=true,t0=0,raf=0,cnt=0;
 const icPlay='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',icPause='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
@@ -456,6 +444,28 @@ const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;bar.classList
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const done=()=>document.body.classList.remove('loading');
 if(document.readyState==='complete')setTimeout(done,900);else addEventListener('load',()=>setTimeout(done,700));setTimeout(done,2500);
+}
+</script>
+<style>
+#efab{position:fixed;z-index:90;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:99px;background:#fe4240;color:#fff;font:600 15px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(254,66,64,.45)}
+#efab[hidden]{display:none}
+#inst{position:fixed;z-index:89;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#00142d;color:#fff;font:600 14px "IBM Plex Sans Arabic",sans-serif;box-shadow:0 10px 30px rgba(0,20,45,.35);cursor:pointer}
+#inst[hidden]{display:none}
+</style>
+<a id="efab" href="#edit" hidden>✏️ تعديل الموقع</a>
+<button id="inst" type="button" hidden>⬇︎ ثبّت تطبيق مدى</button>
+<script>
+{
+const has=()=>{try{return!!localStorage.getItem('mada_tok')}catch(e){return false}};
+const fab=document.getElementById('efab');let loaded=false;
+const go=()=>{const ed=location.hash==='#edit';fab.hidden=!has()||ed;if(!ed)return;if(window.MADA_ADMIN)return MADA_ADMIN.open();if(loaded)return;loaded=true;const s=document.createElement('script');s.src='admin.js?v=2';document.body.appendChild(s)};
+addEventListener('hashchange',go);addEventListener('storage',go);go();
+let n=0,t0=0;document.getElementById('foot').addEventListener('click',e=>{const t=Date.now();n=t-t0<1200?n+1:1;t0=t;if(n>=5){n=0;e.preventDefault();location.hash='edit'}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let dp=null;const ib=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(has())ib.hidden=false});
+ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(x){}dp=null;ib.hidden=true});
+addEventListener('appinstalled',()=>{ib.hidden=true});
 }
 </script>
 </body>
