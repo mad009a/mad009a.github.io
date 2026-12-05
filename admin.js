@@ -137,12 +137,28 @@ const css = `
 #ed .gate{max-width:440px;margin:40px auto;text-align:center}
 #ed .gate img{width:80px}
 #ed ol{text-align:start;padding-inline-start:20px;font-size:15px}
+#ed .pw{position:relative}
+#ed .pw input{padding-right:52px}
+#ed .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:40px;border:0;background:none;color:#53607a;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+#ed .eye:hover{color:#fe4240}
 #ed .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#00142d;color:#fff}
 @media(max-width:560px){#ed .g2{grid-template-columns:1fr}#ed .g3{grid-template-columns:1fr 1fr 1fr auto}}
 `;
 let ed, msgTxt = '';
 function msg(t) { msgTxt = t; const m = $('#ed .msg'); if (m) m.textContent = t }
+const EYE_ON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function eyes() {
+  ed.querySelectorAll('input[type=password]').forEach(inp => {
+    if (inp.parentNode.classList.contains('pw')) return;
+    const w = document.createElement('div'); w.className = 'pw'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.setAttribute('aria-label', 'إظهار كلمة السر'); b.innerHTML = EYE_ON;
+    b.addEventListener('click', () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.innerHTML = show ? EYE_OFF : EYE_ON; b.setAttribute('aria-label', show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر'); inp.focus() });
+    w.appendChild(b);
+  });
+}
 function shell(inner, bar = true) {
+  setTimeout(eyes);
   ed.innerHTML = `<div class="top"><h2>لوحة تعديل مدى</h2><button class="x" data-a="close" aria-label="إغلاق">×</button></div>${inner}${bar ? `<div class="bar"><span class="msg">${esc(msgTxt || (dirty ? 'أكو تغييرات ما انحفظت' : 'كل شي محفوظ'))}</span><button class="b p" data-a="save" ${busy || !dirty ? 'disabled' : ''}>حفظ ونشر</button></div>` : ''}`;
 }
 function gate(first) {
