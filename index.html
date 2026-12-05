@@ -463,7 +463,7 @@ addEventListener('hashchange',go);addEventListener('storage',go);go();
 let n=0,t0=0;document.getElementById('foot').addEventListener('click',e=>{const t=Date.now();n=t-t0<1200?n+1:1;t0=t;if(n>=5){n=0;e.preventDefault();location.hash='edit'}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let dp=null;const ib=document.getElementById('inst');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(has())ib.hidden=false});
+const want=has()||/[?&]install=1/.test(location.search);addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(want)ib.hidden=false});
 ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(x){}dp=null;ib.hidden=true});
 addEventListener('appinstalled',()=>{ib.hidden=true});
 }

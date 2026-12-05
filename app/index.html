@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تثبيت تطبيق مدى</title><meta name="robots" content="noindex"><link rel="icon" href="/icons/192.png">
+<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#00142d;color:#fff;font:17px/1.7 system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}img{width:96px;border-radius:22px}h1{font-size:26px;margin:14px 0 6px}a{display:block;margin:16px auto;max-width:340px;padding:18px;border-radius:16px;background:#fe4240;color:#fff;font-weight:700;font-size:20px;text-decoration:none}p{color:#c4cee0;max-width:360px;margin:0 auto}</style></head><body><main>
+<img src="/icons/192.png" alt=""><h1>تطبيق مدى</h1>
+<a id="c" href="/?install=1">افتح وثبّت</a>
+<p id="t">ينفتح الموقع بـ Chrome ويطلعلك زر «ثبّت تطبيق مدى» بالأسفل.</p></main>
+<script>
+const ua=navigator.userAgent,c=document.getElementById('c'),t=document.getElementById('t');
+if(/android/i.test(ua)){c.href='intent://mad009a.github.io/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fmad009a.github.io%2F%3Finstall%3D1;end';setTimeout(()=>location.href=c.href,400)}
+else if(/iphone|ipad|ipod/i.test(ua)){c.textContent='افتح الموقع بـ Safari';c.href='https://mad009a.github.io/';t.textContent='بـ Safari: اضغط زر المشاركة ⬆︎ ثم «إضافة إلى الشاشة الرئيسية».'}
+</script></body></html>
