@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مدى للخدمات الطلابية: بحوث تخرج، تقارير، عروض تقديمية، تنضيد، ملازم، سير ذاتية ودعوات. أسعار واضحة وتسليم بالوقت.">
+<meta property="og:title" content="مدى | خدمات طلابية">
+<meta property="og:description" content="بحوث تخرج، تقارير، عروض تقديمية وأكثر. اطلب عبر انستغرام.">
+<meta property="og:image" content="https://mad009a.github.io/og.jpg">
+<meta property="og:url" content="https://mad009a.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00142d">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>مدى | خدمات طلابية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident student-services studio — clear prices, no fuss
+   IDEA: a stack of finished work (report pages + slides) orbiting the Mada mark
+   PICTURE: the logo large on navy with floating report/slide cards around it
+   COLOUR and TYPE: brand navy #00142d dominant, blush #fda09a support, coral #fe4240 accent; Alexandria + IBM Plex Sans Arabic
+   LAYOUT: sticky bar, navy hero, services grid, price tables, portfolio tabs, order steps, IG band, footer */
+:root{color-scheme:light dark;--navy:#00142d;--blush:#fda09a;--coral:#fe4240;--bg:light-dark(#fff8f6,#000d1f);--card:light-dark(#ffffff,#0a2240);--ink:light-dark(#00142d,#f3ecea);--mute:light-dark(#53607a,#a8b3c7);--line:light-dark(#f1dcd8,#1c3558)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:60ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn.p{background:var(--coral);color:#fff}.btn.p:hover{background:#e8322f}
+.btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="loading">
+<style>
+.ld{position:fixed;inset:0;z-index:100;background:#00142d;display:grid;place-items:center;transition:opacity .6s .1s,visibility .6s .1s}
+.ld .mk{width:120px}
+body:not(.loading) .ld{opacity:0;visibility:hidden}
+.mk path,.mk circle{transform-box:fill-box;transform-origin:center}
+.ld .p1{animation:inL .9s cubic-bezier(.2,.9,.2,1) both}
+.ld .p2{animation:pop .7s .35s cubic-bezier(.3,1.6,.5,1) both}
+.ld .p3{animation:inT .9s .1s cubic-bezier(.2,.9,.2,1) both}
+.ld .p4{animation:inB .9s .2s cubic-bezier(.2,.9,.2,1) both}
+@keyframes inL{from{transform:translateX(-120px) rotate(-60deg);opacity:0}}
+@keyframes inT{from{transform:translate(90px,-90px) rotate(45deg);opacity:0}}
+@keyframes inB{from{transform:translate(90px,90px) rotate(-45deg);opacity:0}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--blush),var(--coral));transform-origin:right;transform:scaleX(0)}
+[dir=ltr] .prog{transform-origin:left}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+</style>
+<div class="ld" aria-hidden="true"><svg class="mk" viewBox="-300 -300 600 600" aria-hidden="true"><path class="p1" fill="#fda09a" d="M -2 -280 A 280 280 0 0 0 -2 280 L -2 190 A 190 190 0 0 1 -2 -190 Z"/><circle class="p2" fill="#fda09a" r="95"/><path class="p3" fill="#fe4240" d="M 28 -273 L 275 -273 L 275 -13 L 127 -13 A 127 127 0 0 0 28 -124 Z"/><path class="p4" fill="#fe4240" d="M 280 15 A 280 280 0 0 1 28 272 L 28 188 A 188 188 0 0 0 188 15 Z"/></svg></div>
+<div class="prog" id="prog"></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:rgba(0,20,45,.92);backdrop-filter:blur(10px);color:#fff;transition:box-shadow .3s}
+.bar.sc{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar .wrap{transition:padding .3s}.bar.sc .wrap{padding-block:6px}
+.nav a{position:relative}.nav a::after{content:"";position:absolute;inset-inline:12px;bottom:4px;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .3s}.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+.bar .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px Alexandria,sans-serif}
+.brand img{width:36px;height:auto}
+.nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:#dfe6f2;font-size:15px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.lang{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.3);background:none;color:#fff;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+@media(max-width:760px){.nav{display:none}.lang{margin-inline-start:auto}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt=""><span data-t="brand">مدى</span></a>
+  <nav class="nav">
+    <a href="#services" data-t="nServices">خدماتنا</a>
+    <a href="#prices" data-t="nPrices">الأسعار</a>
+    <a href="#work" data-t="nWork">أعمالنا</a>
+    <a href="#order" data-t="nOrder">طريقة الطلب</a>
+  </nav>
+  <button class="lang" id="lang" type="button">English</button>
+</div></header>
+
+<style>
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% auto;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(253,160,154,.16),transparent 65%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;color:var(--blush);margin-top:14px;line-height:1.4}
+.hero p{color:#c4cee0;font-size:18px;max-width:46ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
+.chips li{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.07);color:#dfe6f2}
+.stage{position:relative;aspect-ratio:1/1;max-width:500px;width:100%;margin-inline:auto}
+.stage .mk{position:absolute;inset:22%;width:56%;overflow:visible;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+body:not(.loading) .stage .p1{animation:inL 1.1s .2s cubic-bezier(.2,.9,.2,1) both,bob1 7s 1.5s ease-in-out infinite}
+body:not(.loading) .stage .p2{animation:pop .8s .6s cubic-bezier(.3,1.6,.5,1) both,pulse 4s 1.6s ease-in-out infinite}
+body:not(.loading) .stage .p3{animation:inT 1.1s .3s cubic-bezier(.2,.9,.2,1) both,bob3 7s 1.5s ease-in-out infinite}
+body:not(.loading) .stage .p4{animation:inB 1.1s .4s cubic-bezier(.2,.9,.2,1) both,bob4 7s 1.5s ease-in-out infinite}
+.loading .stage .mk>*{opacity:0}
+@keyframes bob1{50%{transform:translateX(-10px)}}
+@keyframes bob3{50%{transform:translate(8px,-8px)}}
+@keyframes bob4{50%{transform:translate(8px,8px)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.hero .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,70%) var(--my,40%),rgba(254,66,64,.13),transparent 60%)}
+.hero h1 .hw{display:inline-block;font-size:1em;margin:0;color:inherit;line-height:inherit;opacity:0;transform:translateY(.5em);filter:blur(8px)}
+body:not(.loading) .hw{animation:wIn .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*70ms)}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+.mq{overflow:hidden;margin-top:30px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq .chips{flex-wrap:nowrap;width:max-content;margin:0;animation:mq 28s linear infinite}
+.mq:hover .chips{animation-play-state:paused}
+[dir=rtl] .mq .chips{animation-name:mqr}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes mqr{to{transform:translateX(50%)}}
+.btn{position:relative;overflow:hidden;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p:hover{box-shadow:0 12px 30px rgba(254,66,64,.4)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed rgba(253,160,154,.25);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc{position:absolute;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:10px;display:grid;gap:5px;animation:float 6s ease-in-out infinite}
+.pc i{display:block;height:5px;border-radius:3px;background:#e7ebf2}
+.pc i.h{height:8px;width:60%;background:var(--navy)}
+.pc i.s{width:75%}
+.pc.doc{width:28%;aspect-ratio:.72;top:2%;inset-inline-start:2%;transform:rotate(-8deg)}
+.pc.doc b{height:30%;border-radius:6px;background:var(--blush);opacity:.6}
+.pc.sl{width:40%;aspect-ratio:16/9;bottom:4%;inset-inline-end:0;transform:rotate(6deg);grid-template-columns:1fr 1fr;align-content:center;animation-delay:-3s}
+.pc.sl b{grid-row:span 3;border-radius:6px;background:var(--coral)}
+.pc.cv{width:22%;aspect-ratio:.72;bottom:8%;inset-inline-start:6%;transform:rotate(5deg);animation-delay:-1.5s}
+.pc.cv u{width:34%;aspect-ratio:1;border-radius:50%;background:var(--navy)}
+@keyframes float{50%{translate:0 -10px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:340px;order:-1}}
+</style>
+<section class="hero band" id="top"><div class="spot"></div><div class="wrap">
+  <div>
+    <h1><span data-t="heroKick" style="margin:0 0 10px;font-size:.3em;color:#9fb0cc">خدمات طلابية وتعليمية</span><span data-t="heroTitle" style="display:inline;font-size:1em;color:#fff;margin:0">مدى</span><span data-t="heroSub">شغلك الجامعي، مرتب وجاهز بالوقت</span></h1>
+    <p data-t="heroP">بحوث تخرج، تقارير، عروض تقديمية، تنضيد وتحويل خط اليد، ملازم، سير ذاتية ودعوات. أسعار واضحة وتسليم مرتب.</p>
+    <div class="cta">
+      <a class="btn p ig" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="ctaOrder">اطلب عبر انستغرام</span></a>
+      <a class="btn g" href="#prices" data-t="ctaPrices">شوف الأسعار</a>
+    </div>
+    <div class="mq"><ul class="chips" id="chips"></ul></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="pc doc"><i class="h"></i><i></i><i class="s"></i><b></b><i></i><i class="s"></i></div>
+    <svg class="mk" viewBox="-300 -300 600 600" aria-hidden="true"><path class="p1" fill="#fda09a" d="M -2 -280 A 280 280 0 0 0 -2 280 L -2 190 A 190 190 0 0 1 -2 -190 Z"/><circle class="p2" fill="#fda09a" r="95"/><path class="p3" fill="#fe4240" d="M 28 -273 L 275 -273 L 275 -13 L 127 -13 A 127 127 0 0 0 28 -124 Z"/><path class="p4" fill="#fe4240" d="M 280 15 A 280 280 0 0 1 28 272 L 28 188 A 188 188 0 0 0 188 15 Z"/></svg>
+    <div class="pc sl"><b></b><i class="h"></i><i></i><i class="s"></i></div>
+    <div class="pc cv"><u></u><i class="h"></i><i></i><i class="s"></i></div>
+  </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:36px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.svc .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--blush);transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
+.svc{position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s;transform-style:preserve-3d}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x,50%) var(--y,0%),rgba(254,66,64,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover{border-color:rgba(254,66,64,.4);box-shadow:0 20px 40px rgba(0,20,45,.12)}
+.svc:hover::before{opacity:1}
+.svc:hover .ic{transform:rotate(-10deg) scale(1.12);background:var(--coral);color:#fff}
+.svc h3{font-size:19px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.svc .pr{font-weight:600;color:var(--coral);font-size:15px;white-space:nowrap}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2 data-t="svcTitle">خدماتنا</h2>
+  <p class="lead" data-t="svcLead">كل اللي تحتاجه بالدراسة بمكان واحد، من التقرير الصغير لبحث التخرج الكامل.</p>
+  <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<style>
+.prices{background:light-dark(#fff,#00142d)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tbl h3{font-size:20px;padding:20px 22px 6px}
+.tbl small{display:block;padding:0 22px 12px;color:var(--mute);font-size:14px}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl td{padding:13px 22px;border-top:1px solid var(--line)}
+.tbl td:last-child{text-align:end;font-weight:600;white-space:nowrap}
+.tbl tr:hover td{background:light-dark(#fff4f2,#0e2a4d)}
+.tbl td{transition:background .2s}
+.tbl tr.rv{transform:translateX(20px)}.tbl tr.rv.in{transform:none}
+.res{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.res>div{padding:22px;border-inline-start:1px solid var(--line)}
+.res>div:first-child{border:0;background:var(--navy);color:#fff}
+.res>div:first-child p{color:#c4cee0}
+.res h3{padding:0;font-size:20px}
+.res p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.res .big{font:800 26px Alexandria,sans-serif;color:var(--coral);margin-top:10px;white-space:nowrap}
+.note{margin-top:16px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.pgrid,.res{grid-template-columns:minmax(0,1fr)}.res>div{border-inline-start:0;border-top:1px solid var(--line)}}
+</style>
+<section class="band prices" id="prices"><div class="wrap">
+  <h2 data-t="prTitle">الأسعار</h2>
+  <p class="lead" data-t="prLead">الأسعار بالدينار العراقي وتعتمد على عدد الصفحات أو السلايدات.</p>
+  <div class="pgrid">
+    <div class="tbl"><h3 data-t="repT">التقارير</h3><small data-t="repS">حسب عدد الصفحات</small><table><tbody id="repBody"></tbody></table></div>
+    <div class="tbl"><h3 data-t="preT">العروض التقديمية</h3><small data-t="preS">حسب عدد السلايدات</small><table><tbody id="preBody"></tbody></table></div>
+    <div class="tbl res">
+      <div><h3 data-t="gradT">بحوث التخرج</h3><p data-t="gradP">نوعين حسب حاجتك</p></div>
+      <div><h3 data-t="gradA">تنضيد بحث جاهز</h3><p data-t="gradAP">نفس أسعار تنضيد التقارير حسب عدد الصفحات</p></div>
+      <div><h3 data-t="gradB">بحث من الصفر</h3><p data-t="gradBP">السعر النهائي حسب الاختصاص وعدد الفصول</p><div class="big" data-t="gradBPrice">300 – 500 ألف</div></div>
+    </div>
+  </div>
+  <p class="note" data-t="prNote">باقي الخدمات (التنضيد وتحويل خط اليد، الملازم، السير الذاتية، الدعوات) سعرها حسب الطلب، راسلنا ونحدد لك السعر.</p>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:30px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;scroll-snap-align:start}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.wk{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.wk .th{aspect-ratio:3/4;display:grid;place-items:center;background:repeating-linear-gradient(135deg,light-dark(#fff1ee,#0b2445) 0 14px,light-dark(#fde7e3,#0e2a4f) 14px 28px);color:var(--mute);font-size:14px;text-align:center;padding:12px}
+.wk.wide .th{aspect-ratio:16/10}
+.wk .cap{padding:12px 14px;font-weight:600;font-size:15px;line-height:1.4}
+.wk .cap small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:4px}
+button.wk{font:inherit;color:inherit;text-align:start;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button.wk:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,20,45,.16)}
+.wk.full .th{padding:0;position:relative;background:#eef1f6;overflow:hidden}
+.wk.full img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wk .open{position:absolute;inset:auto 10px 10px 10px;background:var(--navy);color:#fff;border-radius:10px;padding:8px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s}
+button.wk:hover .open,button.wk:focus-visible .open{opacity:1}
+@media(hover:none){.wk .open{opacity:1}}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(0,10,25,.9);backdrop-filter:blur(6px);display:flex;flex-direction:column;animation:fd .3s ease both}
+.lbp img{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fd{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.works>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}.works>:nth-child(2){animation-delay:.07s}.works>:nth-child(3){animation-delay:.14s}.works>:nth-child(4){animation-delay:.21s}
+.lb[hidden]{display:none}
+.lbh{display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);color:#fff}
+.lbh h3{font-size:17px;flex:1}
+.lbx{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.lbp{overflow-y:auto;padding:0 max(4vw,14px) 30px;display:grid;gap:14px;justify-items:center}
+.lbp img{width:min(720px,100%);height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4);background:#fff}
+@media(max-width:900px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.wk.wide .th{aspect-ratio:16/9}
+.deckc .th{background:#0b1d36}
+.cyc{position:absolute;inset:0}
+.cyc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.cyc img.on{opacity:1;transform:scale(1)}
+.deckc .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(254,66,64,.92);color:#fff;box-shadow:0 0 0 0 rgba(254,66,64,.5);animation:ping 2.2s infinite;transition:transform .3s}
+.deckc:hover .play{transform:scale(1.12)}
+@keyframes ping{70%{box-shadow:0 0 0 18px rgba(254,66,64,0)}100%{box-shadow:0 0 0 0 rgba(254,66,64,0)}}
+.deckc .cnt{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,20,45,.85);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
+.deckc .bar2{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--coral);transform:scaleX(0);transform-origin:right}
+[dir=ltr] .deckc .bar2{transform-origin:left}
+.dk{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 40%,#0e2a50,#000a18 70%);color:#fff;display:grid;grid-template-rows:auto 1fr auto auto;animation:fd .35s both}
+.dk[hidden]{display:none}
+.dkh{display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px)}
+.dkh h3{flex:1;font-size:17px}
+.dkh .n{font-variant-numeric:tabular-nums;color:#9fb0cc;font-size:14px;white-space:nowrap}
+.segs{display:flex;gap:4px;padding:0 max(4vw,14px)}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.segs i b{display:block;height:100%;background:var(--coral);transform:scaleX(0);transform-origin:right}
+[dir=ltr] .segs i b{transform-origin:left}
+.segs i.done b{transform:none}
+.dkst{position:relative;display:grid;place-items:center;padding:16px max(4vw,14px);perspective:1600px;overflow:hidden;touch-action:pan-y}
+.sl{position:absolute;width:min(1100px,92vw,calc((100vh - 230px)*16/9));aspect-ratio:16/9;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55);background:#fff;opacity:0;transform:translateX(calc(var(--dir,1)*40px)) scale(.97);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.sl.cur{opacity:1;transform:none}
+.sl.out{opacity:0;transform:translateX(calc(var(--dir,1)*-40px)) scale(.97);transition-duration:.6s}
+.sbg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sl.cur .sbg{animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1)}}
+.el{position:absolute;background-repeat:no-repeat;opacity:0;will-change:transform,opacity,filter}
+.sl.cur .el{animation:.8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--k)*.17s)}
+.sl.cur .el.up{animation-name:elUp}
+.sl.cur .el.tt{animation-name:elTt;animation-duration:.9s}
+.sl.cur .el.im{animation-name:elIm;animation-duration:1s}
+.sl.out .el{opacity:1;animation:elOut .45s ease-in both;animation-delay:calc(var(--k)*.03s)}
+@keyframes elUp{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes elTt{from{opacity:0;transform:translateY(-18px) scale(1.04);filter:blur(8px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}}
+@keyframes elIm{from{opacity:0;transform:scale(.9);clip-path:inset(12% 12% 12% 12% round 12px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0)}}
+@keyframes elOut{to{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.el{opacity:1}}
+.dkc{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px}
+.dkc button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.dkc button:hover{background:var(--coral);transform:scale(1.08)}
+.dkc .pp{width:58px;height:58px;background:var(--coral)}
+[dir=rtl] .dkc .ar{transform:scaleX(-1)}
+.thm{display:flex;gap:8px;overflow-x:auto;padding:8px max(4vw,14px) 16px;scroll-snap-type:x mandatory}
+.thm button{flex:none;width:112px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.55;transition:opacity .25s,border-color .25s,transform .25s;scroll-snap-align:center;background:#fff}
+.thm button.on{opacity:1;border-color:var(--coral);transform:translateY(-3px)}
+.thm img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.thm button{width:84px}.dkst{padding-block:8px}}
+.sl,.sl.cur,.sl.out{transition:none!important;transform:none!important}.sl.out{display:none}.sl.cur .sbg{animation:none}
+#dkPP,.segs{display:none!important}
+.deckc .play{animation:none}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2 data-t="wkTitle">أعمالنا السابقة</h2>
+  <p class="lead" data-t="wkLead">نماذج من شغلنا لكل خدمة.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="works" id="works"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.steps{position:relative}.steps::before{content:"";position:absolute;top:42px;inset-inline:8%;height:2px;background:linear-gradient(90deg,var(--coral),var(--blush));transform:scaleX(0);transform-origin:right;transition:transform 1.4s .3s cubic-bezier(.6,0,.2,1)}[dir=ltr] .steps::before{transform-origin:left}.steps.in::before{transform:scaleX(1)}.step{position:relative}
+@media(max-width:760px){.steps::before{display:none}}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font:800 18px Alexandria,sans-serif;margin-bottom:12px}
+.step h3{font-size:19px}.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="order" style="padding-top:0"><div class="wrap">
+  <h2 data-t="ordTitle">شلون تطلب؟</h2>
+  <div class="steps">
+    <div class="step"><h3 data-t="s1">راسلنا على انستغرام</h3><p data-t="s1p">اكتب نوع الخدمة والموضوع.</p></div>
+    <div class="step"><h3 data-t="s2">حدد التفاصيل</h3><p data-t="s2p">عدد الصفحات أو السلايدات، وموعد التسليم.</p></div>
+    <div class="step"><h3 data-t="s3">استلم شغلك</h3><p data-t="s3p">نرسلك الملف جاهز ومرتب بالوقت المتفق عليه.</p></div>
+  </div>
+</div></section>
+
+<style>
+.igb{background:var(--coral);color:#fff;text-align:center}
+.igb h2{font-size:clamp(26px,3.6vw,38px)}
+.igb p{margin:10px auto 24px;max-width:50ch;color:#ffe3e0}
+.igb .btn{background:var(--navy);color:#fff}
+footer{background:var(--navy);color:#9fb0cc;padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
+footer .brand{color:#fff;font-size:18px}footer .brand img{width:28px}
+</style>
+<section class="band igb"><div class="wrap">
+  <h2 data-t="igT">جاهزين نشتغل على طلبك</h2>
+  <p data-t="igP">دز لنا رسالة على انستغرام وخلّي الباقي علينا.</p>
+  <a class="btn ig" href="#" target="_blank" rel="noopener" data-t="ctaOrder">اطلب عبر انستغرام</a>
+</div></section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="lbh"><h3 id="lbT"></h3><button class="lbx" id="lbX" type="button" aria-label="إغلاق">×</button></div><div class="lbp" id="lbP"></div></div>
+<div class="dk" id="dk" hidden role="dialog" aria-modal="true" aria-labelledby="dkT"><div class="dkh"><h3 id="dkT"></h3><span class="n" id="dkN" dir="ltr"></span><button class="lbx" id="dkX" type="button" aria-label="إغلاق">×</button></div><div><div class="segs" id="dkS"></div><div class="dkst" id="dkSt" style="height:calc(100vh - 230px)"></div></div><div class="dkc"><button type="button" id="dkP" aria-label="السابق"><svg class="ar" width="22" height="22" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" class="pp" id="dkPP" aria-label=""></button><button type="button" id="dkNx" aria-label="التالي"><svg class="ar" width="22" height="22" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="thm" id="dkTh"></div></div>
+<footer>
+  <a class="brand" href="#top"><img src="logo.png" alt=""><span data-t="brand">مدى</span></a>
+  <span data-t="foot">مدى للخدمات الطلابية</span>
+</footer>
+
+<script>
+{
+const IG='https://ig.me/m/mad0a_';
+const K=n=>n+(n===1?'':'');
+const tx={
+ar:{brand:'مدى',nServices:'خدماتنا',nPrices:'الأسعار',nWork:'أعمالنا',nOrder:'طريقة الطلب',heroKick:'خدمات طلابية وتعليمية',heroTitle:'مدى',heroSub:'شغلك الجامعي، مرتب وجاهز بالوقت',heroP:'بحوث تخرج، تقارير، عروض تقديمية، تنضيد وتحويل خط اليد، ملازم، سير ذاتية ودعوات. أسعار واضحة وتسليم مرتب.',ctaOrder:'اطلب عبر انستغرام',ctaPrices:'شوف الأسعار',svcTitle:'خدماتنا',svcLead:'كل اللي تحتاجه بالدراسة بمكان واحد، من التقرير الصغير لبحث التخرج الكامل.',prTitle:'الأسعار',prLead:'الأسعار بالدينار العراقي وتعتمد على عدد الصفحات أو السلايدات.',repT:'التقارير',repS:'حسب عدد الصفحات',preT:'العروض التقديمية',preS:'حسب عدد السلايدات',gradT:'بحوث التخرج',gradP:'نوعين حسب حاجتك',gradA:'تنضيد بحث جاهز',gradAP:'نفس أسعار تنضيد التقارير حسب عدد الصفحات',gradB:'بحث من الصفر',gradBP:'السعر النهائي حسب الاختصاص وعدد الفصول',gradBPrice:'300 – 500 ألف',prNote:'باقي الخدمات (التنضيد وتحويل خط اليد، الملازم، السير الذاتية، الدعوات) سعرها حسب الطلب، راسلنا ونحدد لك السعر.',wkTitle:'أعمالنا السابقة',wkLead:'نماذج من شغلنا لكل خدمة.',ordTitle:'شلون تطلب؟',s1:'راسلنا على انستغرام',s1p:'اكتب نوع الخدمة والموضوع.',s2:'حدد التفاصيل',s2p:'عدد الصفحات أو السلايدات، وموعد التسليم.',s3:'استلم شغلك',s3p:'نرسلك الملف جاهز ومرتب بالوقت المتفق عليه.',igT:'جاهزين نشتغل على طلبك',igP:'دز لنا رسالة على انستغرام وخلّي الباقي علينا.',foot:'مدى للخدمات الطلابية',lang:'English',pages:'صفحة',slides:'سلايد',from:'من',to:'إلى',k:'ألف',soon:'النموذج ينضاف قريباً',play:'تشغيل',pause:'إيقاف',view:'تصفح التقرير',sample:'نموذج',ask:'السعر حسب الطلب',fromP:'من 10 آلاف'},
+en:{brand:'MADA',nServices:'Services',nPrices:'Prices',nWork:'Our work',nOrder:'How to order',heroKick:'Student & academic services',heroTitle:'MADA',heroSub:'Your university work, polished and on time',heroP:'Graduation research, reports, presentations, typing and handwriting conversion, study booklets, CVs and invitations. Clear prices, tidy delivery.',ctaOrder:'Order on Instagram',ctaPrices:'See prices',svcTitle:'Our services',svcLead:'Everything you need for your studies in one place, from a short report to a full graduation project.',prTitle:'Prices',prLead:'Prices are in Iraqi dinars and depend on the number of pages or slides.',repT:'Reports',repS:'By number of pages',preT:'Presentations',preS:'By number of slides',gradT:'Graduation research',gradP:'Two options, depending on what you need',gradA:'Typing a ready research',gradAP:'Same as report typing prices, by page count',gradB:'Research from scratch',gradBP:'Final price depends on the field and number of chapters',gradBPrice:'300,000 – 500,000 IQD',prNote:'Other services (typing and handwriting conversion, booklets, CVs, invitations) are priced per request. Message us for a quote.',wkTitle:'Previous work',wkLead:'Samples of our work for each service.',ordTitle:'How to order',s1:'Message us on Instagram',s1p:'Tell us the service and the topic.',s2:'Set the details',s2p:'Number of pages or slides, and your deadline.',s3:'Get your work',s3p:'We send you the finished file on the agreed date.',igT:'Ready to work on your order',igP:'Send us a message on Instagram and leave the rest to us.',foot:'MADA Student Services',lang:'العربية',pages:'pages',slides:'slides',from:'',to:'–',k:',000 IQD',soon:'Sample coming soon',play:'Play',pause:'Pause',view:'View report',sample:'Sample',ask:'Price on request',fromP:'From 10,000 IQD'}};
+const reports=[[3,6,10],[7,9,15],[10,15,20],[16,20,25],[21,25,30],[26,30,35]];
+const pres=[[2,3,10],[4,6,15],[7,9,20],[10,14,25],[15,19,30],[20,25,35]];
+const ico={
+research:'<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/>',
+report:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+pres:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
+type:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+edu:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+cv:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 17c1-2 7-2 8 0"/>',
+inv:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>'};
+const svcs=[
+{id:'research',ar:['بحوث التخرج','تنضيد بحث جاهز، أو شغل البحث كامل من الصفر.'],en:['Graduation research','Typing a ready research, or the full research from scratch.'],p:'grad'},
+{id:'report',ar:['التقارير','تقارير مرتبة ومنسقة من 3 إلى 30 صفحة.'],en:['Reports','Well-formatted reports from 3 to 30 pages.'],p:'from'},
+{id:'pres',ar:['العروض التقديمية','سلايدات بتصميم نظيف يناسب العرض قدام الأستاذ.'],en:['Presentations','Clean slide designs ready to present in class.'],p:'from'},
+{id:'type',ar:['التنضيد وتحويل خط اليد','نحوّل ملاحظاتك المكتوبة بخط اليد لملف مطبوع مرتب.'],en:['Typing & handwriting','We turn your handwritten notes into a clean typed file.'],p:'ask'},
+{id:'edu',ar:['الأعمال التعليمية والمدرسية','تصميم الملازم والمواد التعليمية للمدرسين والطلاب.'],en:['Educational & school work','Designing study booklets and materials for teachers and students.'],p:'ask'},
+{id:'cv',ar:['السير الذاتية CV','سيرة ذاتية احترافية بالعربي أو الإنكليزي.'],en:['CVs','A professional CV in Arabic or English.'],p:'ask'},
+{id:'inv',ar:['دعوات المناسبات','دعوات تخرج وأعراس ومناسبات بتصميم أنيق.'],en:['Event invitations','Elegant invitations for graduations, weddings and events.'],p:'ask'}];
+// أعمال سابقة: ضيف الصور هنا لاحقاً (img: 'works/report-1.jpg')
+const R=(id,n,ar,en,far,fen,lang)=>({img:`works/${id}-1.jpg`,pages:Array.from({length:n},(_,i)=>`works/${id}-${i+1}.jpg`),n,ar,en,far,fen,lang});
+const D=(id,n,ar,en,far,fen)=>({deck:true,id,img:`works/${id}-1.jpg`,pages:Array.from({length:n},(_,i)=>`works/${id}-${i+1}.jpg`),n,ar,en,far,fen,lang:'EN'});
+const works={research:[],report:[
+R('r1',7,'طريقة القوى','Force Method','هندسة','Engineering','EN'),
+R('r2',8,'تحليل المواد الإنشائية في المباني المجاورة','Construction Materials Field Study','هندسة البناء','Construction Eng.','AR'),
+R('r3',10,'ظاهرة الطرف الشبحي','Phantom Limb Phenomena','الطب الحياتي','Biomedical Eng.','EN'),
+R('r4',5,'جريمة تجفيف الأهوار في العراق','Draining of the Iraqi Marshes','إدارة واقتصاد','Admin & Economics','AR')],
+pres:[
+D('p1',15,'معمارية التخزين الرقمي','The Architecture of Digital Storage','فيزياء وإلكترونيات','Physics & Electronics'),
+D('p2',11,'التحكم التنبؤي المعزز بالذكاء الاصطناعي','AI-Enhanced Model Predictive Control','هندسة التحكم','Control Eng.'),
+D('p3',11,'أنظمة التشغيل: التعريف والأهداف والأنواع','Operating Systems: Definitions, Goals & Types','حاسبات','Computer Science'),
+D('p4',15,'القيم الذاتية في تحسين التعلم العميق','Eigenvalues in Deep Learning Optimization','ذكاء اصطناعي','AI & Mathematics')],type:[],edu:[],cv:[],inv:[]};
+let L='ar',cur='report';
+try{L=localStorage.getItem('mada-lang')||'ar'}catch(e){}
+const $=s=>document.querySelector(s);
+const t=k=>tx[L][k];
+const num=n=>L==='ar'?n.toLocaleString('ar-IQ'):n;
+const price=n=>L==='ar'?`${n} ${t('k')}`:`${n}${t('k')}`;
+const row=(a,b,v,u)=>`<tr><td>${L==='ar'?`من ${a} إلى ${b}`:`${a}–${b}`} ${t(u)}</td><td>${price(v)}</td></tr>`;
+function render(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.title=L==='ar'?'مدى | خدمات طلابية':'MADA | Student Services';
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v)e.textContent=v});
+  $('#lang').textContent=t('lang');
+  const ch=svcs.map(s=>`<li>${s[L][0]}</li>`).join('');$('#chips').innerHTML=ch+ch;
+  for(const id of ['heroSub']){const e=document.querySelector(`[data-t=${id}]`);e.innerHTML=t(id).split(' ').map((w,i)=>`<span class="hw" style="--i:${i}">${w}</span>`).join(' ')}
+  $('#svcGrid').innerHTML=svcs.map(s=>`<article class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ico[s.id]}</svg></div><h3>${s[L][0]}</h3><p>${s[L][1]}</p><span class="pr">${s.p==='from'?t('fromP'):s.p==='grad'?(L==='ar'?'من 10 آلاف إلى 500 ألف':'10,000 – 500,000 IQD'):t('ask')}</span></article>`).join('');
+  $('#repBody').innerHTML=reports.map(r=>row(r[0],r[1],r[2],'pages')).join('');
+  $('#preBody').innerHTML=pres.map(r=>row(r[0],r[1],r[2],'slides')).join('');
+  $('#tabs').innerHTML=svcs.map(s=>`<button class="tab" role="tab" type="button" data-id="${s.id}" aria-selected="${s.id===cur}">${s[L][0]}</button>`).join('');
+  renderWorks();
+}
+function renderWorks(){
+  const list=works[cur],wide=cur==='pres';
+  const items=[0,1,2,3].map(i=>list[i]);
+  $('#works').innerHTML=items.map((w,i)=>w?(w.deck?`<button class="wk full wide deckc" type="button" data-i="${i}"><div class="th"><div class="cyc">${w.pages.map((src,k)=>`<img ${k?'data-src':'src'}="${src}" alt="" class="${k?'':'on'}">`).join('')}</div><span class="play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="cnt">${w.n} ${t('slides')}</span><i class="bar2"></i></div><div class="cap">${w[L]}<small>${L==='ar'?w.far:w.fen} · ${w.n} ${t('slides')}</small></div></button>`:`<button class="wk full${wide?' wide':''}" type="button" data-i="${i}"><div class="th"><img src="${w.img}" alt="${w[L]}" loading="lazy"><span class="open">${t('view')}</span></div><div class="cap">${w[L]}<small>${L==='ar'?w.far:w.fen} · ${w.n} ${t('pages')} · ${w.lang}</small></div></button>`):`<div class="wk${wide?' wide':''}"><div class="th">${t('soon')}</div><div class="cap">${t('sample')} ${i+1}</div></div>`).join('');
+}
+document.querySelectorAll('a.ig').forEach(a=>a.href=IG);
+$('#lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('mada-lang',L)}catch(e){}render()});
+$('#works').addEventListener('click',e=>{const b=e.target.closest('.wk.full');if(!b)return;const w=works[cur][+b.dataset.i];if(w.deck){openDeck(w);return}$('#lbT').textContent=w[L];$('#lbP').innerHTML=w.pages.map((src,i)=>`<img src="${src}" alt="${i+1}" loading="lazy">`).join('');$('#lb').hidden=false;document.body.style.overflow='hidden';$('#lbX').focus()});
+const closeLb=()=>{$('#lb').hidden=true;document.body.style.overflow='';$('#lbP').innerHTML=''};
+$('#lbX').addEventListener('click',closeLb);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closeLb()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.id===cur));renderWorks()});
+render();
+
+{let DUR=4200;const dk=$('#dk'),st=$('#dkSt'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let D=null,i=0,tm=null,playing=true,t0=0,raf=0,cnt=0;
+const icPlay='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',icPause='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+function setPP(){$('#dkPP').innerHTML=playing?icPause:icPlay;$('#dkPP').setAttribute('aria-label',t(playing?'pause':'play'))}
+function segs(){[...$('#dkS').children].forEach((s,k)=>{s.classList.toggle('done',k<i);s.firstChild.style.transform=k<i?'none':'scaleX(0)'})}
+function tick(){cancelAnimationFrame(raf);if(!playing)return;const seg=$('#dkS').children[i]?.firstChild;const f=()=>{const p=Math.min(1,(performance.now()-t0)/DUR);if(seg)seg.style.transform=`scaleX(${p})`;if(p>=1){go(i+1,1)}else raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const BX={"p1-1":[[40.47,17.36,12.89,11.67],[40.62,29.58,36.56,11.81],[40.62,41.67,50.39,14.03]],"p1-10":[[4.22,15.83,21.72,13.61],[27.58,17.36,7.73,10.0],[37.11,15.83,30.7,13.47],[67.89,15.83,25.86,13.61],[0.0,32.08,100.0,45.14]],"p1-11":[[5.31,3.06,75.31,9.31],[5.16,12.64,69.69,6.94],[5.55,19.31,28.12,26.67],[35.86,19.31,14.3,6.67],[66.02,19.31,27.81,26.67],[35.86,25.83,24.84,20.28],[5.55,45.97,81.25,7.22],[12.73,54.31,74.61,41.39]],"p1-12":[[4.14,10.83,42.66,7.92],[49.92,11.53,49.61,52.36],[3.91,20.56,44.14,16.25],[3.91,37.22,45.23,16.39],[7.73,55.42,41.72,14.86],[50.08,64.03,49.45,21.94],[4.06,71.11,43.75,16.25]],"p1-13":[[3.98,7.64,49.38,8.47],[4.06,18.06,64.45,6.81],[3.83,26.67,25.55,39.58],[31.17,26.67,30.78,39.44],[63.83,26.53,35.39,39.58],[3.98,69.86,60.08,19.17],[64.61,69.86,31.17,23.06]],"p1-14":[[4.06,7.08,60.31,8.47],[3.75,25.97,92.19,42.5]],"p1-15":[[5.94,16.53,21.64,13.33],[27.81,24.17,43.75,45.0]],"p1-2":[[4.14,13.33,83.59,9.31],[3.98,31.39,92.03,41.39],[4.06,75.97,85.47,10.83]],"p1-3":[[4.92,3.75,3.52,5.97],[7.73,10.42,34.53,11.11],[50.94,11.25,47.58,76.81],[11.25,25.69,27.58,39.86]],"p1-4":[[26.72,7.22,46.72,11.11],[9.61,25.56,72.03,16.25],[4.77,53.19,90.47,43.19],[91.88,47.36,3.44,5.69]],"p1-5":[[4.84,3.61,90.47,56.25],[9.69,69.86,78.67,16.25]],"p1-6":[[3.98,6.53,66.88,8.47],[3.98,15.56,76.88,6.94],[3.91,23.61,26.8,73.61],[30.86,23.33,64.45,75.14]],"p1-7":[[30.63,22.22,4.45,7.78],[43.44,23.33,21.88,35.0],[67.66,23.61,28.28,35.0],[22.5,32.5,3.67,5.42],[7.89,87.78,4.84,6.67]],"p1-8":[[49.22,7.78,49.06,9.58],[0.0,17.92,51.64,67.5],[58.91,17.64,32.5,22.5],[58.83,42.5,32.66,53.47]],"p1-9":[[3.98,9.44,51.95,8.19],[3.98,19.44,85.86,25.56],[1.72,46.81,92.89,43.47]],"p2-1":[[0.0,0.0,62.73,38.47],[87.58,10.14,3.67,5.42],[63.91,29.44,22.58,9.03],[4.45,39.72,55.16,9.03],[77.81,48.19,22.19,51.81],[6.33,58.33,32.73,10.69],[6.33,79.86,18.28,10.56]],"p2-10":[[32.03,17.78,35.7,10.83],[11.72,31.25,76.64,37.36],[3.91,87.5,3.75,5.42],[92.5,87.5,3.59,5.42]],"p2-11":[[87.5,10.14,3.75,5.42],[13.36,40.97,64.61,18.75],[77.81,48.19,22.19,51.81]],"p2-2":[[3.98,7.64,79.38,8.75],[3.83,31.81,41.56,14.17],[49.69,39.58,45.47,32.08],[3.67,45.83,40.31,34.58]],"p2-3":[[42.27,3.33,55.86,12.64]],"p2-4":[[10.94,13.19,54.61,15.56],[84.22,20.83,10.08,33.19],[10.94,32.22,67.11,15.69],[10.94,51.39,40.16,30.0],[57.03,59.58,9.69,19.72],[66.88,57.36,22.89,23.89],[51.41,63.89,5.78,7.22],[3.59,85.28,90.7,7.64]],"p2-5":[[16.8,4.03,64.61,16.11]],"p2-6":[[2.89,6.81,92.03,11.81],[3.05,19.44,86.09,13.61],[2.5,33.89,87.34,16.81],[93.98,34.03,3.67,5.83],[5.08,51.39,40.55,13.61],[54.3,52.5,38.91,14.31],[2.5,65.69,38.75,25.28],[93.91,85.28,3.75,5.69]],"p2-7":[[2.34,5.28,87.81,34.44],[50.0,53.33,5.7,25.0],[91.95,53.33,3.44,20.83],[11.25,58.75,27.81,9.72],[57.19,56.25,32.89,15.28],[2.66,73.06,47.5,5.14],[4.61,80.69,22.81,13.47],[34.38,84.72,16.41,9.44],[64.3,84.72,16.95,9.44]],"p2-8":[[1.72,4.31,42.27,12.36],[60.7,3.89,36.64,14.17],[1.64,19.03,38.36,42.92],[53.67,23.33,40.31,6.53],[64.06,37.22,6.17,37.36],[71.33,40.69,13.2,29.86],[47.73,49.44,3.12,12.36],[3.28,84.17,40.23,6.94],[64.53,83.33,19.45,6.11]],"p2-9":[[20.08,13.47,3.83,5.56],[29.53,12.08,13.05,8.47],[48.12,13.47,3.91,5.69],[57.66,11.94,12.81,8.61],[76.09,13.47,3.91,5.56]],"p3-1":[[22.58,18.47,56.48,25.28],[39.14,48.47,21.41,9.03],[23.59,70.14,53.67,10.28]],"p3-10":[[34.61,20.83,27.27,9.31],[18.83,31.53,64.14,47.78]],"p3-11":[[33.44,29.72,35.08,16.39],[38.12,46.67,24.77,19.86],[36.25,66.67,29.22,7.78]],"p3-2":[[2.27,3.33,5.0,94.03],[32.42,8.61,36.17,11.25]],"p3-3":[[26.64,4.31,46.17,19.86]],"p3-4":[[21.95,2.5,61.25,18.75],[5.31,80.69,89.3,14.72]],"p3-5":[[7.73,12.64,83.75,26.67],[7.97,39.03,40.86,42.92],[51.25,39.17,39.45,24.03]],"p3-6":[[2.19,88.89,4.92,7.78]],"p3-7":[[5.16,4.86,90.94,23.19]],"p3-8":[[94.61,52.92,2.89,7.22]],"p3-9":[[7.34,7.78,81.02,30.42],[7.5,37.92,83.52,35.42],[7.5,73.33,84.45,17.78]],"p4-1":[[22.81,31.94,54.14,10.28],[21.09,41.94,58.91,10.0],[36.09,62.5,26.02,37.22]],"p4-10":[[29.84,2.64,43.75,13.19],[3.91,18.47,56.17,53.19],[65.08,42.08,32.81,47.64]],"p4-11":[],"p4-12":[[4.22,31.53,88.98,14.03],[21.88,54.58,61.72,38.33]],"p4-13":[[34.92,3.19,26.8,13.61]],"p4-14":[[39.06,3.19,21.88,13.47]],"p4-15":[[11.02,0.0,32.97,34.72],[71.02,25.97,21.72,9.03],[18.52,39.17,67.73,27.64],[11.09,70.56,5.31,8.19],[87.42,70.14,5.31,8.47]],"p4-2":[[34.06,3.19,30.31,13.61],[4.22,22.22,72.42,69.86],[77.19,36.67,21.64,40.69]],"p4-3":[[13.91,4.03,75.39,13.19],[8.98,48.06,19.84,10.14],[3.91,58.19,43.05,20.28]],"p4-4":[[20.39,3.33,63.59,13.19],[14.77,17.5,37.66,12.22],[14.77,31.53,64.69,26.53],[16.41,59.44,44.77,17.64],[14.77,78.75,71.95,7.78]],"p4-5":[[18.2,3.47,63.75,13.19],[1.56,16.53,89.38,26.53],[1.41,42.92,93.36,27.92]],"p4-6":[[12.73,3.33,74.53,13.19],[88.44,18.89,6.8,33.19],[21.33,36.25,57.97,15.56]],"p4-7":[[5.78,60.97,34.06,30.97],[54.14,57.92,41.64,30.69],[45.94,88.33,12.34,8.75]],"p4-8":[[19.84,3.89,44.92,12.36]],"p4-9":[[17.19,4.86,67.27,13.19],[8.67,23.47,30.86,17.08],[45.7,22.5,43.83,77.5],[7.19,43.61,37.58,32.78]]};
+function slideEl(n){const src=D.pages[n],bx=[];const el=document.createElement('div');el.className='sl';
+ el.innerHTML=`<div class="sbg" style="background-image:url('${bx.length?src.replace('.jpg','b.jpg'):src}')"></div>`+bx.map(([x,y,w,h],k)=>{const px=w<100?x/(100-w)*100:0,py=h<100?y/(100-h)*100:0,big=w*h>900,typ=k===0&&y<25&&w>h*3?'tt':big?'im':'up';return `<div class="el ${typ}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-image:url('${src}');background-size:${100/w*100}% ${100/h*100}%;background-position:${px}% ${py}%;--k:${k}"></div>`}).join('');
+ el.dataset.n=bx.length;return el}
+function go(n,dir){if(!D)return;n=(n+D.n)%D.n;const old=st.querySelector('.sl.cur');const el=slideEl(n);el.style.setProperty('--dir',(L==='ar'?-1:1)*dir);
+ if(old){old.classList.remove('cur');old.classList.add('out');old.style.setProperty('--dir',(L==='ar'?-1:1)*dir);setTimeout(()=>old.remove(),RM?0:900)}
+ st.appendChild(el);el.offsetWidth;el.classList.add('cur');
+ i=n;$('#dkN').textContent=`${i+1} / ${D.n}`;segs();[...$('#dkTh').children].forEach((b,k)=>b.classList.toggle('on',k===i));$('#dkTh').children[i]?.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'});
+ for(const k of [1,2]){const q=D.pages[n+k];if(q){const a=new Image();a.src=q;const bb=new Image();bb.src=q.replace('.jpg','b.jpg')}}
+ DUR=3800+(+el.dataset.n)*260;t0=performance.now();tick()}
+window.openDeck=w=>{D=w;i=0;cnt=0;playing=false;st.innerHTML='';$('#dkT').textContent=w[L];$('#dkS').innerHTML=w.pages.map(()=>'<i><b></b></i>').join('');$('#dkTh').innerHTML=w.pages.map((src,k)=>`<button type="button" data-k="${k}" aria-label="${k+1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');setPP();dk.hidden=false;document.body.style.overflow='hidden';go(0,1);$('#dkX').focus()};
+const close=()=>{dk.hidden=true;cancelAnimationFrame(raf);document.body.style.overflow='';st.innerHTML='';D=null};
+$('#dkX').addEventListener('click',close);
+$('#dkNx').addEventListener('click',()=>go(i+1,1));$('#dkP').addEventListener('click',()=>go(i-1,-1));
+$('#dkPP').addEventListener('click',()=>{playing=!playing;setPP();if(playing){const seg=$('#dkS').children[i]?.firstChild;const m=(seg&&+(seg.style.transform.match(/[\d.]+/)||[0])[0])||0;t0=performance.now()-m*DUR;tick()}else cancelAnimationFrame(raf)});
+$('#dkTh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k,+b.dataset.k>=i?1:-1)});
+document.addEventListener('keydown',e=>{if(dk.hidden)return;if(e.key==='Escape')close();const nx=L==='ar'?'ArrowLeft':'ArrowRight',pv=L==='ar'?'ArrowRight':'ArrowLeft';if(e.key===nx)go(i+1,1);if(e.key===pv)go(i-1,-1);if(e.key===' '){e.preventDefault();$('#dkPP').click()}});
+let sx=null;st.addEventListener('pointerdown',e=>sx=e.clientX);st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){const fwd=L==='ar'?dx>0:dx<0;go(i+(fwd?1:-1),fwd?1:-1)}});
+// card previews: cycle slides on hover / when visible on touch
+const cyc=new Map();const start=c=>{if(true)return;const imgs=[...c.querySelectorAll('.cyc img')],bar=c.querySelector('.bar2');imgs.forEach(m=>{if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src')}});let k=0;const step=()=>{imgs[k].classList.remove('on');k=(k+1)%imgs.length;imgs[k].classList.add('on');bar.style.transition='none';bar.style.transform='scaleX(0)';requestAnimationFrame(()=>{bar.style.transition='transform 1.6s linear';bar.style.transform='scaleX(1)'})};step();cyc.set(c,setInterval(step,1600))};
+const stop=c=>{clearInterval(cyc.get(c));cyc.delete(c)};const NOCYC=true;
+$('#works').addEventListener('pointerover',e=>{const c=e.target.closest('.deckc');if(c&&e.pointerType==='mouse')start(c)});
+$('#works').addEventListener('pointerout',e=>{const c=e.target.closest('.deckc');if(c&&!c.contains(e.relatedTarget))stop(c)});
+if(matchMedia('(hover:none)').matches){const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start(e.target):stop(e.target)),{threshold:.6});new MutationObserver(()=>{cyc.forEach((v,c)=>{if(!c.isConnected)stop(c)});document.querySelectorAll('.deckc').forEach(c=>vio.observe(c))}).observe($('#works'),{childList:true})}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+const rv=(sel,step=1)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*step);io.observe(el)});
+rv('.band h2');rv('.lead');rv('.svc');rv('.tbl');rv('.note');rv('.step');rv('.igb .wrap>*');rv('.tabs');
+document.querySelectorAll('.steps').forEach(x=>io.observe(x));
+const rowIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...e.target.querySelectorAll('tr')].forEach((r,i)=>{r.classList.add('rv');r.style.setProperty('--d',i);requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('in')))});rowIO.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.tbl tbody').forEach(b=>rowIO.observe(b));
+const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+const stg=$('.stage');hero.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stg.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+hero.addEventListener('pointerleave',()=>stg.style.transform='');stg.style.transition='transform .4s ease-out';
+$('#svcGrid').addEventListener('pointermove',e=>{const c=e.target.closest('.svc');if(!c)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)c.style.transform=`perspective(700px) rotateY(${(x/r.width-.5)*8}deg) rotateX(${-(y/r.height-.5)*8}deg) translateY(-4px)`});
+$('#svcGrid').addEventListener('pointerout',e=>{const c=e.target.closest('.svc');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+const bar=$('.bar'),prog=$('#prog'),secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('.nav a')];
+const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;bar.classList.toggle('sc',y>20);prog.style.transform=`scaleX(${y/(h.scrollHeight-h.clientHeight)||0})`;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const done=()=>document.body.classList.remove('loading');
+if(document.readyState==='complete')setTimeout(done,900);else addEventListener('load',()=>setTimeout(done,700));setTimeout(done,2500);
+}
+</script>
+</body>
+</html>
