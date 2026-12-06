@@ -40,11 +40,12 @@ a{color:inherit}
 .btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 :focus-visible{outline:3px solid var(--blush);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff8f6;--card:#fff;--ink:#00142d;--mute:#53607a;--line:#f1dcd8}}
 </style>
 </head>
 <body class="loading">
 <style>
-.ld{position:fixed;inset:0;z-index:100;background:#00142d;display:grid;place-items:center;transition:opacity .6s .1s,visibility .6s .1s}
+.ld{animation:ldOut .5s 4s forwards;position:fixed;inset:0;z-index:100;background:#00142d;display:grid;place-items:center;transition:opacity .6s .1s,visibility .6s .1s}
 .ld .mk{width:120px}
 body:not(.loading) .ld{opacity:0;visibility:hidden}
 .mk path,.mk circle{transform-box:fill-box;transform-origin:center}
@@ -52,6 +53,7 @@ body:not(.loading) .ld{opacity:0;visibility:hidden}
 .ld .p2{animation:pop .7s .35s cubic-bezier(.3,1.6,.5,1) both}
 .ld .p3{animation:inT .9s .1s cubic-bezier(.2,.9,.2,1) both}
 .ld .p4{animation:inB .9s .2s cubic-bezier(.2,.9,.2,1) both}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
 @keyframes inL{from{transform:translateX(-120px) rotate(-60deg);opacity:0}}
 @keyframes inT{from{transform:translate(90px,-90px) rotate(45deg);opacity:0}}
 @keyframes inB{from{transform:translate(90px,90px) rotate(-45deg);opacity:0}}
@@ -347,110 +349,392 @@ footer .brand{color:#fff;font-size:18px}footer .brand img{width:28px}
   <span data-t="foot" id="foot" style="cursor:default;user-select:none">مدى للخدمات الطلابية</span>
 </footer>
 
-<script>
-{
-const K=n=>n+(n===1?'':'');
-const tx={
-ar:{brand:'مدى',nServices:'خدماتنا',nPrices:'الأسعار',nWork:'أعمالنا',nOrder:'طريقة الطلب',heroKick:'خدمات طلابية وتعليمية',heroTitle:'مدى',heroSub:'شغلك الجامعي، مرتب وجاهز بالوقت',heroP:'بحوث تخرج، تقارير، عروض تقديمية، تنضيد وتحويل خط اليد، ملازم، سير ذاتية ودعوات. أسعار واضحة وتسليم مرتب.',ctaOrder:'اطلب عبر انستغرام',ctaPrices:'شوف الأسعار',svcTitle:'خدماتنا',svcLead:'كل اللي تحتاجه بالدراسة بمكان واحد، من التقرير الصغير لبحث التخرج الكامل.',prTitle:'الأسعار',prLead:'الأسعار بالدينار العراقي وتعتمد على عدد الصفحات أو السلايدات.',repT:'التقارير',repS:'حسب عدد الصفحات',preT:'العروض التقديمية',preS:'حسب عدد السلايدات',gradT:'بحوث التخرج',gradP:'نوعين حسب حاجتك',gradA:'تنضيد بحث جاهز',gradAP:'نفس أسعار تنضيد التقارير حسب عدد الصفحات',gradB:'بحث من الصفر',gradBP:'السعر النهائي حسب الاختصاص وعدد الفصول',gradBPrice:'300 – 500 ألف',prNote:'باقي الخدمات (التنضيد وتحويل خط اليد، الملازم، السير الذاتية، الدعوات) سعرها حسب الطلب، راسلنا ونحدد لك السعر.',wkTitle:'أعمالنا السابقة',wkLead:'نماذج من شغلنا لكل خدمة.',ordTitle:'شلون تطلب؟',s1:'راسلنا على انستغرام',s1p:'اكتب نوع الخدمة والموضوع.',s2:'حدد التفاصيل',s2p:'عدد الصفحات أو السلايدات، وموعد التسليم.',s3:'استلم شغلك',s3p:'نرسلك الملف جاهز ومرتب بالوقت المتفق عليه.',igT:'جاهزين نشتغل على طلبك',igP:'دز لنا رسالة على انستغرام وخلّي الباقي علينا.',foot:'مدى للخدمات الطلابية',siteL:'رابط الموقع',copy:'نسخ',copied:'انتسخ ✓',lang:'English',pages:'صفحة',slides:'سلايد',from:'من',to:'إلى',k:'ألف',soon:'النموذج ينضاف قريباً',play:'تشغيل',pause:'إيقاف',view:'تصفح النموذج',viewImg:'عرض التصميم',sample:'نموذج',ask:'السعر حسب الطلب',fromP:'من 10 آلاف'},
-en:{brand:'MADA',nServices:'Services',nPrices:'Prices',nWork:'Our work',nOrder:'How to order',heroKick:'Student & academic services',heroTitle:'MADA',heroSub:'Your university work, polished and on time',heroP:'Graduation research, reports, presentations, typing and handwriting conversion, study booklets, CVs and invitations. Clear prices, tidy delivery.',ctaOrder:'Order on Instagram',ctaPrices:'See prices',svcTitle:'Our services',svcLead:'Everything you need for your studies in one place, from a short report to a full graduation project.',prTitle:'Prices',prLead:'Prices are in Iraqi dinars and depend on the number of pages or slides.',repT:'Reports',repS:'By number of pages',preT:'Presentations',preS:'By number of slides',gradT:'Graduation research',gradP:'Two options, depending on what you need',gradA:'Typing a ready research',gradAP:'Same as report typing prices, by page count',gradB:'Research from scratch',gradBP:'Final price depends on the field and number of chapters',gradBPrice:'300,000 – 500,000 IQD',prNote:'Other services (typing and handwriting conversion, booklets, CVs, invitations) are priced per request. Message us for a quote.',wkTitle:'Previous work',wkLead:'Samples of our work for each service.',ordTitle:'How to order',s1:'Message us on Instagram',s1p:'Tell us the service and the topic.',s2:'Set the details',s2p:'Number of pages or slides, and your deadline.',s3:'Get your work',s3p:'We send you the finished file on the agreed date.',igT:'Ready to work on your order',igP:'Send us a message on Instagram and leave the rest to us.',foot:'MADA Student Services',siteL:'Website',copy:'Copy',copied:'Copied ✓',lang:'العربية',pages:'pages',slides:'slides',from:'',to:'–',k:',000 IQD',soon:'Sample coming soon',play:'Play',pause:'Pause',view:'View sample',viewImg:'View design',sample:'Sample',ask:'Price on request',fromP:'From 10,000 IQD'}};
-const ico={
-research:'<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/>',
-report:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
-pres:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
-type:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
-edu:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
-cv:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 17c1-2 7-2 8 0"/>',
-inv:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>'};
-const C0={"ig":"https://ig.me/m/mad0a_","grad":{"ar":"300 – 500 ألف","en":"300,000 – 500,000 IQD"},"reports":[[3,6,10],[7,9,15],[10,15,20],[16,20,25],[21,25,30],[26,30,35]],"pres":[[2,3,10],[4,6,15],[7,9,20],[10,14,25],[15,19,30],[20,25,35]],"svcs":[{"id":"research","ar":["بحوث التخرج","تنضيد بحث جاهز، أو شغل البحث كامل من الصفر."],"en":["Graduation research","Typing a ready research, or the full research from scratch."],"p":"grad"},{"id":"report","ar":["التقارير","تقارير مرتبة ومنسقة من 3 إلى 30 صفحة."],"en":["Reports","Well-formatted reports from 3 to 30 pages."],"p":"from"},{"id":"pres","ar":["العروض التقديمية","سلايدات بتصميم نظيف يناسب العرض قدام الأستاذ."],"en":["Presentations","Clean slide designs ready to present in class."],"p":"from"},{"id":"type","ar":["التنضيد وتحويل خط اليد","نحوّل ملاحظاتك المكتوبة بخط اليد لملف مطبوع مرتب."],"en":["Typing & handwriting","We turn your handwritten notes into a clean typed file."],"p":"ask"},{"id":"edu","ar":["الأعمال التعليمية والمدرسية","تصميم الملازم والمواد التعليمية للمدرسين والطلاب."],"en":["Educational & school work","Designing study booklets and materials for teachers and students."],"p":"ask"},{"id":"cv","ar":["السير الذاتية CV","سيرة ذاتية احترافية بالعربي أو الإنكليزي."],"en":["CVs","A professional CV in Arabic or English."],"p":"ask"},{"id":"inv","ar":["دعوات المناسبات","دعوات تخرج وأعراس ومناسبات بتصميم أنيق."],"en":["Event invitations","Elegant invitations for graduations, weddings and events."],"p":"ask"}],"works":{"research":[],"report":[{"t":"doc","ar":"طريقة القوى","en":"Force Method","far":"هندسة","fen":"Engineering","lang":"EN","pages":["works/r1-1.jpg","works/r1-2.jpg","works/r1-3.jpg","works/r1-4.jpg","works/r1-5.jpg","works/r1-6.jpg","works/r1-7.jpg"]},{"t":"doc","ar":"تحليل المواد الإنشائية في المباني المجاورة","en":"Construction Materials Field Study","far":"هندسة البناء","fen":"Construction Eng.","lang":"AR","pages":["works/r2-1.jpg","works/r2-2.jpg","works/r2-3.jpg","works/r2-4.jpg","works/r2-5.jpg","works/r2-6.jpg","works/r2-7.jpg","works/r2-8.jpg"]},{"t":"doc","ar":"ظاهرة الطرف الشبحي","en":"Phantom Limb Phenomena","far":"الطب الحياتي","fen":"Biomedical Eng.","lang":"EN","pages":["works/r3-1.jpg","works/r3-2.jpg","works/r3-3.jpg","works/r3-4.jpg","works/r3-5.jpg","works/r3-6.jpg","works/r3-7.jpg","works/r3-8.jpg","works/r3-9.jpg","works/r3-10.jpg"]},{"t":"doc","ar":"جريمة تجفيف الأهوار في العراق","en":"Draining of the Iraqi Marshes","far":"إدارة واقتصاد","fen":"Admin & Economics","lang":"AR","pages":["works/r4-1.jpg","works/r4-2.jpg","works/r4-3.jpg","works/r4-4.jpg","works/r4-5.jpg"]}],"pres":[{"t":"deck","ar":"معمارية التخزين الرقمي","en":"The Architecture of Digital Storage","far":"فيزياء وإلكترونيات","fen":"Physics & Electronics","lang":"EN","pages":["works/p1-1.jpg","works/p1-2.jpg","works/p1-3.jpg","works/p1-4.jpg","works/p1-5.jpg","works/p1-6.jpg","works/p1-7.jpg","works/p1-8.jpg","works/p1-9.jpg","works/p1-10.jpg","works/p1-11.jpg","works/p1-12.jpg","works/p1-13.jpg","works/p1-14.jpg","works/p1-15.jpg"]},{"t":"deck","ar":"التحكم التنبؤي المعزز بالذكاء الاصطناعي","en":"AI-Enhanced Model Predictive Control","far":"هندسة التحكم","fen":"Control Eng.","lang":"EN","pages":["works/p2-1.jpg","works/p2-2.jpg","works/p2-3.jpg","works/p2-4.jpg","works/p2-5.jpg","works/p2-6.jpg","works/p2-7.jpg","works/p2-8.jpg","works/p2-9.jpg","works/p2-10.jpg","works/p2-11.jpg"]},{"t":"deck","ar":"أنظمة التشغيل: التعريف والأهداف والأنواع","en":"Operating Systems: Definitions, Goals & Types","far":"حاسبات","fen":"Computer Science","lang":"EN","pages":["works/p3-1.jpg","works/p3-2.jpg","works/p3-3.jpg","works/p3-4.jpg","works/p3-5.jpg","works/p3-6.jpg","works/p3-7.jpg","works/p3-8.jpg","works/p3-9.jpg","works/p3-10.jpg","works/p3-11.jpg"]},{"t":"deck","ar":"القيم الذاتية في تحسين التعلم العميق","en":"Eigenvalues in Deep Learning Optimization","far":"ذكاء اصطناعي","fen":"AI & Mathematics","lang":"EN","pages":["works/p4-1.jpg","works/p4-2.jpg","works/p4-3.jpg","works/p4-4.jpg","works/p4-5.jpg","works/p4-6.jpg","works/p4-7.jpg","works/p4-8.jpg","works/p4-9.jpg","works/p4-10.jpg","works/p4-11.jpg","works/p4-12.jpg","works/p4-13.jpg","works/p4-14.jpg","works/p4-15.jpg"]}],"type":[],"edu":[],"cv":[],"inv":[]}};
-let C,IG,reports,pres,svcs,works;
-const norm=w=>Object.assign(w,{deck:w.t==='deck',img:w.pages[0],n:w.pages.length,lang:w.lang||''});
-function apply(c){C=c;IG=c.ig;reports=c.reports;pres=c.pres;svcs=c.svcs;works=c.works;for(const k in works)works[k].forEach(norm);for(const s of svcs)if(!works[s.id])works[s.id]=[]}
-apply(JSON.parse(JSON.stringify(C0)));
-let L='ar',cur='report';
-try{L=localStorage.getItem('mada-lang')||'ar'}catch(e){}
-const $=s=>document.querySelector(s);
-const t=k=>tx[L][k];
-const num=n=>L==='ar'?n.toLocaleString('ar-IQ'):n;
-const price=n=>L==='ar'?`${n} ${t('k')}`:`${n}${t('k')}`;
-const row=(a,b,v,u)=>`<tr><td>${L==='ar'?`من ${a} إلى ${b}`:`${a}–${b}`} ${t(u)}</td><td>${price(v)}</td></tr>`;
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){
-  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
-  document.title=L==='ar'?'مدى | خدمات طلابية':'MADA | Student Services';
-  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v)e.textContent=v});
-  $('#lang').textContent=t('lang');
-  document.querySelectorAll('a.ig').forEach(a=>a.href=IG);
-  if(C.grad)document.querySelectorAll('[data-t=gradBPrice]').forEach(e=>e.textContent=C.grad[L]||e.textContent);
-  const ch=svcs.map(s=>`<li>${esc(s[L][0])}</li>`).join('');$('#chips').innerHTML=ch+ch;
-  for(const id of ['heroSub']){const e=document.querySelector(`[data-t=${id}]`);e.innerHTML=t(id).split(' ').map((w,i)=>`<span class="hw" style="--i:${i}">${w}</span>`).join(' ')}
-  $('#svcGrid').innerHTML=svcs.map(s=>`<article class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ico[s.id]}</svg></div><h3>${esc(s[L][0])}</h3><p>${esc(s[L][1])}</p><span class="pr">${s.pr&&s.pr[L]?esc(s.pr[L]):s.p==='from'?t('fromP'):s.p==='grad'?(L==='ar'?'من 10 آلاف إلى '+esc(C.grad.ar.split('–').pop().trim()):'10,000 – '+esc(C.grad.en.split('–').pop().trim())):t('ask')}</span></article>`).join('');
-  $('#repBody').innerHTML=reports.map(r=>row(r[0],r[1],r[2],'pages')).join('');
-  $('#preBody').innerHTML=pres.map(r=>row(r[0],r[1],r[2],'slides')).join('');
-  $('#tabs').innerHTML=svcs.map(s=>`<button class="tab" role="tab" type="button" data-id="${s.id}" aria-selected="${s.id===cur}">${esc(s[L][0])}</button>`).join('');
-  renderWorks();
-}
-function renderWorks(){
-  const list=works[cur]||[],n=Math.max(4,list.length);
-  const meta=w=>[L==='ar'?w.far:w.fen,w.t==='img'?'':`${w.n} ${t(w.deck?'slides':'pages')}`,w.deck||w.t==='img'?'':w.lang].filter(Boolean).map(esc).join(' · ');
-  $('#works').innerHTML=Array.from({length:n},(_,i)=>list[i]).map((w,i)=>w?(w.deck?`<button class="wk full wide deckc" type="button" data-i="${i}"><div class="th"><div class="cyc"><img src="${esc(w.img)}" alt="" class="on" loading="lazy"></div><span class="play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="cnt">${w.n} ${t('slides')}</span></div><div class="cap">${esc(w[L])}<small>${meta(w)}</small></div></button>`:`<button class="wk full" type="button" data-i="${i}"><div class="th"><img src="${esc(w.img)}" alt="${esc(w[L])}" loading="lazy"><span class="open">${t(w.t==='img'?'viewImg':'view')}</span></div><div class="cap">${esc(w[L])}<small>${meta(w)}</small></div></button>`):`<div class="wk${cur==='pres'?' wide':''}"><div class="th">${t('soon')}</div><div class="cap">${t('sample')} ${i+1}</div></div>`).join('');
-}
-$('#lang').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('mada-lang',L)}catch(e){}render()});
-$('#works').addEventListener('click',e=>{const b=e.target.closest('.wk.full');if(!b)return;const w=works[cur][+b.dataset.i];if(w.deck){openDeck(w);return}$('#lbT').textContent=w[L];$('#lbP').innerHTML=w.pages.map((src,i)=>`<img src="${src}" alt="${i+1}" loading="lazy">`).join('');$('#lb').hidden=false;document.body.style.overflow='hidden';$('#lbX').focus()});
-const closeLb=()=>{$('#lb').hidden=true;document.body.style.overflow='';$('#lbP').innerHTML=''};
-$('#lbX').addEventListener('click',closeLb);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closeLb()});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.id===cur));renderWorks()});
-render();
-$('#cpy').addEventListener('click',async()=>{const b=$('#cpy');try{await navigator.clipboard.writeText('https://mad009a.github.io')}catch(e){}b.textContent=t('copied');setTimeout(()=>b.textContent=t('copy'),1600)});
-window.MADA={get C(){return C},C0,apply,render,get cur(){return cur}};
-fetch('content.json?x='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&!document.body.classList.contains('editing')){apply(j);render()}}).catch(()=>{});
-
-{let DUR=4200;const dk=$('#dk'),st=$('#dkSt'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let D=null,i=0,tm=null,playing=true,t0=0,raf=0,cnt=0;
-const icPlay='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',icPause='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
-function setPP(){$('#dkPP').innerHTML=playing?icPause:icPlay;$('#dkPP').setAttribute('aria-label',t(playing?'pause':'play'))}
-function segs(){[...$('#dkS').children].forEach((s,k)=>{s.classList.toggle('done',k<i);s.firstChild.style.transform=k<i?'none':'scaleX(0)'})}
-function tick(){cancelAnimationFrame(raf);if(!playing)return;const seg=$('#dkS').children[i]?.firstChild;const f=()=>{const p=Math.min(1,(performance.now()-t0)/DUR);if(seg)seg.style.transform=`scaleX(${p})`;if(p>=1){go(i+1,1)}else raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-const BX={"p1-1":[[40.47,17.36,12.89,11.67],[40.62,29.58,36.56,11.81],[40.62,41.67,50.39,14.03]],"p1-10":[[4.22,15.83,21.72,13.61],[27.58,17.36,7.73,10.0],[37.11,15.83,30.7,13.47],[67.89,15.83,25.86,13.61],[0.0,32.08,100.0,45.14]],"p1-11":[[5.31,3.06,75.31,9.31],[5.16,12.64,69.69,6.94],[5.55,19.31,28.12,26.67],[35.86,19.31,14.3,6.67],[66.02,19.31,27.81,26.67],[35.86,25.83,24.84,20.28],[5.55,45.97,81.25,7.22],[12.73,54.31,74.61,41.39]],"p1-12":[[4.14,10.83,42.66,7.92],[49.92,11.53,49.61,52.36],[3.91,20.56,44.14,16.25],[3.91,37.22,45.23,16.39],[7.73,55.42,41.72,14.86],[50.08,64.03,49.45,21.94],[4.06,71.11,43.75,16.25]],"p1-13":[[3.98,7.64,49.38,8.47],[4.06,18.06,64.45,6.81],[3.83,26.67,25.55,39.58],[31.17,26.67,30.78,39.44],[63.83,26.53,35.39,39.58],[3.98,69.86,60.08,19.17],[64.61,69.86,31.17,23.06]],"p1-14":[[4.06,7.08,60.31,8.47],[3.75,25.97,92.19,42.5]],"p1-15":[[5.94,16.53,21.64,13.33],[27.81,24.17,43.75,45.0]],"p1-2":[[4.14,13.33,83.59,9.31],[3.98,31.39,92.03,41.39],[4.06,75.97,85.47,10.83]],"p1-3":[[4.92,3.75,3.52,5.97],[7.73,10.42,34.53,11.11],[50.94,11.25,47.58,76.81],[11.25,25.69,27.58,39.86]],"p1-4":[[26.72,7.22,46.72,11.11],[9.61,25.56,72.03,16.25],[4.77,53.19,90.47,43.19],[91.88,47.36,3.44,5.69]],"p1-5":[[4.84,3.61,90.47,56.25],[9.69,69.86,78.67,16.25]],"p1-6":[[3.98,6.53,66.88,8.47],[3.98,15.56,76.88,6.94],[3.91,23.61,26.8,73.61],[30.86,23.33,64.45,75.14]],"p1-7":[[30.63,22.22,4.45,7.78],[43.44,23.33,21.88,35.0],[67.66,23.61,28.28,35.0],[22.5,32.5,3.67,5.42],[7.89,87.78,4.84,6.67]],"p1-8":[[49.22,7.78,49.06,9.58],[0.0,17.92,51.64,67.5],[58.91,17.64,32.5,22.5],[58.83,42.5,32.66,53.47]],"p1-9":[[3.98,9.44,51.95,8.19],[3.98,19.44,85.86,25.56],[1.72,46.81,92.89,43.47]],"p2-1":[[0.0,0.0,62.73,38.47],[87.58,10.14,3.67,5.42],[63.91,29.44,22.58,9.03],[4.45,39.72,55.16,9.03],[77.81,48.19,22.19,51.81],[6.33,58.33,32.73,10.69],[6.33,79.86,18.28,10.56]],"p2-10":[[32.03,17.78,35.7,10.83],[11.72,31.25,76.64,37.36],[3.91,87.5,3.75,5.42],[92.5,87.5,3.59,5.42]],"p2-11":[[87.5,10.14,3.75,5.42],[13.36,40.97,64.61,18.75],[77.81,48.19,22.19,51.81]],"p2-2":[[3.98,7.64,79.38,8.75],[3.83,31.81,41.56,14.17],[49.69,39.58,45.47,32.08],[3.67,45.83,40.31,34.58]],"p2-3":[[42.27,3.33,55.86,12.64]],"p2-4":[[10.94,13.19,54.61,15.56],[84.22,20.83,10.08,33.19],[10.94,32.22,67.11,15.69],[10.94,51.39,40.16,30.0],[57.03,59.58,9.69,19.72],[66.88,57.36,22.89,23.89],[51.41,63.89,5.78,7.22],[3.59,85.28,90.7,7.64]],"p2-5":[[16.8,4.03,64.61,16.11]],"p2-6":[[2.89,6.81,92.03,11.81],[3.05,19.44,86.09,13.61],[2.5,33.89,87.34,16.81],[93.98,34.03,3.67,5.83],[5.08,51.39,40.55,13.61],[54.3,52.5,38.91,14.31],[2.5,65.69,38.75,25.28],[93.91,85.28,3.75,5.69]],"p2-7":[[2.34,5.28,87.81,34.44],[50.0,53.33,5.7,25.0],[91.95,53.33,3.44,20.83],[11.25,58.75,27.81,9.72],[57.19,56.25,32.89,15.28],[2.66,73.06,47.5,5.14],[4.61,80.69,22.81,13.47],[34.38,84.72,16.41,9.44],[64.3,84.72,16.95,9.44]],"p2-8":[[1.72,4.31,42.27,12.36],[60.7,3.89,36.64,14.17],[1.64,19.03,38.36,42.92],[53.67,23.33,40.31,6.53],[64.06,37.22,6.17,37.36],[71.33,40.69,13.2,29.86],[47.73,49.44,3.12,12.36],[3.28,84.17,40.23,6.94],[64.53,83.33,19.45,6.11]],"p2-9":[[20.08,13.47,3.83,5.56],[29.53,12.08,13.05,8.47],[48.12,13.47,3.91,5.69],[57.66,11.94,12.81,8.61],[76.09,13.47,3.91,5.56]],"p3-1":[[22.58,18.47,56.48,25.28],[39.14,48.47,21.41,9.03],[23.59,70.14,53.67,10.28]],"p3-10":[[34.61,20.83,27.27,9.31],[18.83,31.53,64.14,47.78]],"p3-11":[[33.44,29.72,35.08,16.39],[38.12,46.67,24.77,19.86],[36.25,66.67,29.22,7.78]],"p3-2":[[2.27,3.33,5.0,94.03],[32.42,8.61,36.17,11.25]],"p3-3":[[26.64,4.31,46.17,19.86]],"p3-4":[[21.95,2.5,61.25,18.75],[5.31,80.69,89.3,14.72]],"p3-5":[[7.73,12.64,83.75,26.67],[7.97,39.03,40.86,42.92],[51.25,39.17,39.45,24.03]],"p3-6":[[2.19,88.89,4.92,7.78]],"p3-7":[[5.16,4.86,90.94,23.19]],"p3-8":[[94.61,52.92,2.89,7.22]],"p3-9":[[7.34,7.78,81.02,30.42],[7.5,37.92,83.52,35.42],[7.5,73.33,84.45,17.78]],"p4-1":[[22.81,31.94,54.14,10.28],[21.09,41.94,58.91,10.0],[36.09,62.5,26.02,37.22]],"p4-10":[[29.84,2.64,43.75,13.19],[3.91,18.47,56.17,53.19],[65.08,42.08,32.81,47.64]],"p4-11":[],"p4-12":[[4.22,31.53,88.98,14.03],[21.88,54.58,61.72,38.33]],"p4-13":[[34.92,3.19,26.8,13.61]],"p4-14":[[39.06,3.19,21.88,13.47]],"p4-15":[[11.02,0.0,32.97,34.72],[71.02,25.97,21.72,9.03],[18.52,39.17,67.73,27.64],[11.09,70.56,5.31,8.19],[87.42,70.14,5.31,8.47]],"p4-2":[[34.06,3.19,30.31,13.61],[4.22,22.22,72.42,69.86],[77.19,36.67,21.64,40.69]],"p4-3":[[13.91,4.03,75.39,13.19],[8.98,48.06,19.84,10.14],[3.91,58.19,43.05,20.28]],"p4-4":[[20.39,3.33,63.59,13.19],[14.77,17.5,37.66,12.22],[14.77,31.53,64.69,26.53],[16.41,59.44,44.77,17.64],[14.77,78.75,71.95,7.78]],"p4-5":[[18.2,3.47,63.75,13.19],[1.56,16.53,89.38,26.53],[1.41,42.92,93.36,27.92]],"p4-6":[[12.73,3.33,74.53,13.19],[88.44,18.89,6.8,33.19],[21.33,36.25,57.97,15.56]],"p4-7":[[5.78,60.97,34.06,30.97],[54.14,57.92,41.64,30.69],[45.94,88.33,12.34,8.75]],"p4-8":[[19.84,3.89,44.92,12.36]],"p4-9":[[17.19,4.86,67.27,13.19],[8.67,23.47,30.86,17.08],[45.7,22.5,43.83,77.5],[7.19,43.61,37.58,32.78]]};
-function slideEl(n){const src=D.pages[n],bx=[];const el=document.createElement('div');el.className='sl';
- el.innerHTML=`<div class="sbg" style="background-image:url('${bx.length?src.replace('.jpg','b.jpg'):src}')"></div>`+bx.map(([x,y,w,h],k)=>{const px=w<100?x/(100-w)*100:0,py=h<100?y/(100-h)*100:0,big=w*h>900,typ=k===0&&y<25&&w>h*3?'tt':big?'im':'up';return `<div class="el ${typ}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-image:url('${src}');background-size:${100/w*100}% ${100/h*100}%;background-position:${px}% ${py}%;--k:${k}"></div>`}).join('');
- el.dataset.n=bx.length;return el}
-function go(n,dir){if(!D)return;n=(n+D.n)%D.n;const old=st.querySelector('.sl.cur');const el=slideEl(n);el.style.setProperty('--dir',(L==='ar'?-1:1)*dir);
- if(old){old.classList.remove('cur');old.classList.add('out');old.style.setProperty('--dir',(L==='ar'?-1:1)*dir);setTimeout(()=>old.remove(),RM?0:900)}
- st.appendChild(el);el.offsetWidth;el.classList.add('cur');
- i=n;$('#dkN').textContent=`${i+1} / ${D.n}`;segs();[...$('#dkTh').children].forEach((b,k)=>b.classList.toggle('on',k===i));$('#dkTh').children[i]?.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'});
- for(const k of [1,2]){const q=D.pages[n+k];if(q){const a=new Image();a.src=q;const bb=new Image();bb.src=q.replace('.jpg','b.jpg')}}
- DUR=3800+(+el.dataset.n)*260;t0=performance.now();tick()}
-window.openDeck=w=>{D=w;i=0;cnt=0;playing=false;st.innerHTML='';$('#dkT').textContent=w[L];$('#dkS').innerHTML=w.pages.map(()=>'<i><b></b></i>').join('');$('#dkTh').innerHTML=w.pages.map((src,k)=>`<button type="button" data-k="${k}" aria-label="${k+1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');setPP();dk.hidden=false;document.body.style.overflow='hidden';go(0,1);$('#dkX').focus()};
-const close=()=>{dk.hidden=true;cancelAnimationFrame(raf);document.body.style.overflow='';st.innerHTML='';D=null};
-$('#dkX').addEventListener('click',close);
-$('#dkNx').addEventListener('click',()=>go(i+1,1));$('#dkP').addEventListener('click',()=>go(i-1,-1));
-$('#dkPP').addEventListener('click',()=>{playing=!playing;setPP();if(playing){const seg=$('#dkS').children[i]?.firstChild;const m=(seg&&+(seg.style.transform.match(/[\d.]+/)||[0])[0])||0;t0=performance.now()-m*DUR;tick()}else cancelAnimationFrame(raf)});
-$('#dkTh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k,+b.dataset.k>=i?1:-1)});
-document.addEventListener('keydown',e=>{if(dk.hidden)return;if(e.key==='Escape')close();const nx=L==='ar'?'ArrowLeft':'ArrowRight',pv=L==='ar'?'ArrowRight':'ArrowLeft';if(e.key===nx)go(i+1,1);if(e.key===pv)go(i-1,-1);if(e.key===' '){e.preventDefault();$('#dkPP').click()}});
-let sx=null;st.addEventListener('pointerdown',e=>sx=e.clientX);st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){const fwd=L==='ar'?dx>0:dx<0;go(i+(fwd?1:-1),fwd?1:-1)}});
-// card previews: cycle slides on hover / when visible on touch
-const cyc=new Map();const start=c=>{if(true)return;const imgs=[...c.querySelectorAll('.cyc img')],bar=c.querySelector('.bar2');imgs.forEach(m=>{if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src')}});let k=0;const step=()=>{imgs[k].classList.remove('on');k=(k+1)%imgs.length;imgs[k].classList.add('on');bar.style.transition='none';bar.style.transform='scaleX(0)';requestAnimationFrame(()=>{bar.style.transition='transform 1.6s linear';bar.style.transform='scaleX(1)'})};step();cyc.set(c,setInterval(step,1600))};
-const stop=c=>{clearInterval(cyc.get(c));cyc.delete(c)};const NOCYC=true;
-$('#works').addEventListener('pointerover',e=>{const c=e.target.closest('.deckc');if(c&&e.pointerType==='mouse')start(c)});
-$('#works').addEventListener('pointerout',e=>{const c=e.target.closest('.deckc');if(c&&!c.contains(e.relatedTarget))stop(c)});
-if(matchMedia('(hover:none)').matches){const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start(e.target):stop(e.target)),{threshold:.6});new MutationObserver(()=>{cyc.forEach((v,c)=>{if(!c.isConnected)stop(c)});document.querySelectorAll('.deckc').forEach(c=>vio.observe(c))}).observe($('#works'),{childList:true})}
-}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-const rv=(sel,step=1)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%6)*step);io.observe(el)});
-rv('.band h2');rv('.lead');rv('.svc');rv('.tbl');rv('.note');rv('.step');rv('.igb .wrap>*');rv('.tabs');
-document.querySelectorAll('.steps').forEach(x=>io.observe(x));
-const rowIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...e.target.querySelectorAll('tr')].forEach((r,i)=>{r.classList.add('rv');r.style.setProperty('--d',i);requestAnimationFrame(()=>requestAnimationFrame(()=>r.classList.add('in')))});rowIO.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.tbl tbody').forEach(b=>rowIO.observe(b));
-const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
-const stg=$('.stage');hero.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stg.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
-hero.addEventListener('pointerleave',()=>stg.style.transform='');stg.style.transition='transform .4s ease-out';
-$('#svcGrid').addEventListener('pointermove',e=>{const c=e.target.closest('.svc');if(!c)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)c.style.transform=`perspective(700px) rotateY(${(x/r.width-.5)*8}deg) rotateX(${-(y/r.height-.5)*8}deg) translateY(-4px)`});
-$('#svcGrid').addEventListener('pointerout',e=>{const c=e.target.closest('.svc');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
-const bar=$('.bar'),prog=$('#prog'),secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('.nav a')];
-const onScroll=()=>{const h=document.documentElement,y=h.scrollTop;bar.classList.toggle('sc',y>20);prog.style.transform=`scaleX(${y/(h.scrollHeight-h.clientHeight)||0})`;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-const done=()=>document.body.classList.remove('loading');
-if(document.readyState==='complete')setTimeout(done,900);else addEventListener('load',()=>setTimeout(done,700));setTimeout(done,2500);
+<script>{
+  let apply2 = function(c) {
+    C = c;
+    IG = c.ig;
+    reports = c.reports;
+    pres = c.pres;
+    svcs = c.svcs;
+    works = c.works;
+    for (const k in works) works[k].forEach(norm);
+    for (const s of svcs) if (!works[s.id]) works[s.id] = [];
+  }, render2 = function() {
+    document.documentElement.lang = L;
+    document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+    document.title = L === "ar" ? "\u0645\u062F\u0649 | \u062E\u062F\u0645\u0627\u062A \u0637\u0644\u0627\u0628\u064A\u0629" : "MADA | Student Services";
+    document.querySelectorAll("[data-t]").forEach((e) => {
+      const v = t(e.dataset.t);
+      if (v) e.textContent = v;
+    });
+    $("#lang").textContent = t("lang");
+    document.querySelectorAll("a.ig").forEach((a) => a.href = IG);
+    if (C.grad) document.querySelectorAll("[data-t=gradBPrice]").forEach((e) => e.textContent = C.grad[L] || e.textContent);
+    const ch = svcs.map((s) => `<li>${esc(s[L][0])}</li>`).join("");
+    $("#chips").innerHTML = ch + ch;
+    for (const id of ["heroSub"]) {
+      const e = document.querySelector(`[data-t=${id}]`);
+      e.innerHTML = t(id).split(" ").map((w, i) => `<span class="hw" style="--i:${i}">${w}</span>`).join(" ");
+    }
+    $("#svcGrid").innerHTML = svcs.map((s) => `<article class="svc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ico[s.id]}</svg></div><h3>${esc(s[L][0])}</h3><p>${esc(s[L][1])}</p><span class="pr">${s.pr && s.pr[L] ? esc(s.pr[L]) : s.p === "from" ? t("fromP") : s.p === "grad" ? L === "ar" ? "\u0645\u0646 10 \u0622\u0644\u0627\u0641 \u0625\u0644\u0649 " + esc(C.grad.ar.split("\u2013").pop().trim()) : "10,000 \u2013 " + esc(C.grad.en.split("\u2013").pop().trim()) : t("ask")}</span></article>`).join("");
+    $("#repBody").innerHTML = reports.map((r) => row(r[0], r[1], r[2], "pages")).join("");
+    $("#preBody").innerHTML = pres.map((r) => row(r[0], r[1], r[2], "slides")).join("");
+    $("#tabs").innerHTML = svcs.map((s) => `<button class="tab" role="tab" type="button" data-id="${s.id}" aria-selected="${s.id === cur}">${esc(s[L][0])}</button>`).join("");
+    renderWorks2();
+  }, renderWorks2 = function() {
+    const list = works[cur] || [], n = Math.max(4, list.length);
+    const meta = (w) => [L === "ar" ? w.far : w.fen, w.t === "img" ? "" : `${w.n} ${t(w.deck ? "slides" : "pages")}`, w.deck || w.t === "img" ? "" : w.lang].filter(Boolean).map(esc).join(" \xB7 ");
+    $("#works").innerHTML = Array.from({ length: n }, (_, i) => list[i]).map((w, i) => w ? w.deck ? `<button class="wk full wide deckc" type="button" data-i="${i}"><div class="th"><div class="cyc"><img src="${esc(w.img)}" alt="" class="on" loading="lazy"></div><span class="play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="cnt">${w.n} ${t("slides")}</span></div><div class="cap">${esc(w[L])}<small>${meta(w)}</small></div></button>` : `<button class="wk full" type="button" data-i="${i}"><div class="th"><img src="${esc(w.img)}" alt="${esc(w[L])}" loading="lazy"><span class="open">${t(w.t === "img" ? "viewImg" : "view")}</span></div><div class="cap">${esc(w[L])}<small>${meta(w)}</small></div></button>` : `<div class="wk${cur === "pres" ? " wide" : ""}"><div class="th">${t("soon")}</div><div class="cap">${t("sample")} ${i + 1}</div></div>`).join("");
+  };
+  var apply = apply2, render = render2, renderWorks = renderWorks2;
+  const K = (n) => n + (n === 1 ? "" : "");
+  const tx = {
+    ar: { brand: "\u0645\u062F\u0649", nServices: "\u062E\u062F\u0645\u0627\u062A\u0646\u0627", nPrices: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631", nWork: "\u0623\u0639\u0645\u0627\u0644\u0646\u0627", nOrder: "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0637\u0644\u0628", heroKick: "\u062E\u062F\u0645\u0627\u062A \u0637\u0644\u0627\u0628\u064A\u0629 \u0648\u062A\u0639\u0644\u064A\u0645\u064A\u0629", heroTitle: "\u0645\u062F\u0649", heroSub: "\u0634\u063A\u0644\u0643 \u0627\u0644\u062C\u0627\u0645\u0639\u064A\u060C \u0645\u0631\u062A\u0628 \u0648\u062C\u0627\u0647\u0632 \u0628\u0627\u0644\u0648\u0642\u062A", heroP: "\u0628\u062D\u0648\u062B \u062A\u062E\u0631\u062C\u060C \u062A\u0642\u0627\u0631\u064A\u0631\u060C \u0639\u0631\u0648\u0636 \u062A\u0642\u062F\u064A\u0645\u064A\u0629\u060C \u062A\u0646\u0636\u064A\u062F \u0648\u062A\u062D\u0648\u064A\u0644 \u062E\u0637 \u0627\u0644\u064A\u062F\u060C \u0645\u0644\u0627\u0632\u0645\u060C \u0633\u064A\u0631 \u0630\u0627\u062A\u064A\u0629 \u0648\u062F\u0639\u0648\u0627\u062A. \u0623\u0633\u0639\u0627\u0631 \u0648\u0627\u0636\u062D\u0629 \u0648\u062A\u0633\u0644\u064A\u0645 \u0645\u0631\u062A\u0628.", ctaOrder: "\u0627\u0637\u0644\u0628 \u0639\u0628\u0631 \u0627\u0646\u0633\u062A\u063A\u0631\u0627\u0645", ctaPrices: "\u0634\u0648\u0641 \u0627\u0644\u0623\u0633\u0639\u0627\u0631", svcTitle: "\u062E\u062F\u0645\u0627\u062A\u0646\u0627", svcLead: "\u0643\u0644 \u0627\u0644\u0644\u064A \u062A\u062D\u062A\u0627\u062C\u0647 \u0628\u0627\u0644\u062F\u0631\u0627\u0633\u0629 \u0628\u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F\u060C \u0645\u0646 \u0627\u0644\u062A\u0642\u0631\u064A\u0631 \u0627\u0644\u0635\u063A\u064A\u0631 \u0644\u0628\u062D\u062B \u0627\u0644\u062A\u062E\u0631\u062C \u0627\u0644\u0643\u0627\u0645\u0644.", prTitle: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631", prLead: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u0627\u0644\u062F\u064A\u0646\u0627\u0631 \u0627\u0644\u0639\u0631\u0627\u0642\u064A \u0648\u062A\u0639\u062A\u0645\u062F \u0639\u0644\u0649 \u0639\u062F\u062F \u0627\u0644\u0635\u0641\u062D\u0627\u062A \u0623\u0648 \u0627\u0644\u0633\u0644\u0627\u064A\u062F\u0627\u062A.", repT: "\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631", repS: "\u062D\u0633\u0628 \u0639\u062F\u062F \u0627\u0644\u0635\u0641\u062D\u0627\u062A", preT: "\u0627\u0644\u0639\u0631\u0648\u0636 \u0627\u0644\u062A\u0642\u062F\u064A\u0645\u064A\u0629", preS: "\u062D\u0633\u0628 \u0639\u062F\u062F \u0627\u0644\u0633\u0644\u0627\u064A\u062F\u0627\u062A", gradT: "\u0628\u062D\u0648\u062B \u0627\u0644\u062A\u062E\u0631\u062C", gradP: "\u0646\u0648\u0639\u064A\u0646 \u062D\u0633\u0628 \u062D\u0627\u062C\u062A\u0643", gradA: "\u062A\u0646\u0636\u064A\u062F \u0628\u062D\u062B \u062C\u0627\u0647\u0632", gradAP: "\u0646\u0641\u0633 \u0623\u0633\u0639\u0627\u0631 \u062A\u0646\u0636\u064A\u062F \u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631 \u062D\u0633\u0628 \u0639\u062F\u062F \u0627\u0644\u0635\u0641\u062D\u0627\u062A", gradB: "\u0628\u062D\u062B \u0645\u0646 \u0627\u0644\u0635\u0641\u0631", gradBP: "\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064A \u062D\u0633\u0628 \u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0635 \u0648\u0639\u062F\u062F \u0627\u0644\u0641\u0635\u0648\u0644", gradBPrice: "300 \u2013 500 \u0623\u0644\u0641", prNote: "\u0628\u0627\u0642\u064A \u0627\u0644\u062E\u062F\u0645\u0627\u062A (\u0627\u0644\u062A\u0646\u0636\u064A\u062F \u0648\u062A\u062D\u0648\u064A\u0644 \u062E\u0637 \u0627\u0644\u064A\u062F\u060C \u0627\u0644\u0645\u0644\u0627\u0632\u0645\u060C \u0627\u0644\u0633\u064A\u0631 \u0627\u0644\u0630\u0627\u062A\u064A\u0629\u060C \u0627\u0644\u062F\u0639\u0648\u0627\u062A) \u0633\u0639\u0631\u0647\u0627 \u062D\u0633\u0628 \u0627\u0644\u0637\u0644\u0628\u060C \u0631\u0627\u0633\u0644\u0646\u0627 \u0648\u0646\u062D\u062F\u062F \u0644\u0643 \u0627\u0644\u0633\u0639\u0631.", wkTitle: "\u0623\u0639\u0645\u0627\u0644\u0646\u0627 \u0627\u0644\u0633\u0627\u0628\u0642\u0629", wkLead: "\u0646\u0645\u0627\u0630\u062C \u0645\u0646 \u0634\u063A\u0644\u0646\u0627 \u0644\u0643\u0644 \u062E\u062F\u0645\u0629.", ordTitle: "\u0634\u0644\u0648\u0646 \u062A\u0637\u0644\u0628\u061F", s1: "\u0631\u0627\u0633\u0644\u0646\u0627 \u0639\u0644\u0649 \u0627\u0646\u0633\u062A\u063A\u0631\u0627\u0645", s1p: "\u0627\u0643\u062A\u0628 \u0646\u0648\u0639 \u0627\u0644\u062E\u062F\u0645\u0629 \u0648\u0627\u0644\u0645\u0648\u0636\u0648\u0639.", s2: "\u062D\u062F\u062F \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644", s2p: "\u0639\u062F\u062F \u0627\u0644\u0635\u0641\u062D\u0627\u062A \u0623\u0648 \u0627\u0644\u0633\u0644\u0627\u064A\u062F\u0627\u062A\u060C \u0648\u0645\u0648\u0639\u062F \u0627\u0644\u062A\u0633\u0644\u064A\u0645.", s3: "\u0627\u0633\u062A\u0644\u0645 \u0634\u063A\u0644\u0643", s3p: "\u0646\u0631\u0633\u0644\u0643 \u0627\u0644\u0645\u0644\u0641 \u062C\u0627\u0647\u0632 \u0648\u0645\u0631\u062A\u0628 \u0628\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u062A\u0641\u0642 \u0639\u0644\u064A\u0647.", igT: "\u062C\u0627\u0647\u0632\u064A\u0646 \u0646\u0634\u062A\u063A\u0644 \u0639\u0644\u0649 \u0637\u0644\u0628\u0643", igP: "\u062F\u0632 \u0644\u0646\u0627 \u0631\u0633\u0627\u0644\u0629 \u0639\u0644\u0649 \u0627\u0646\u0633\u062A\u063A\u0631\u0627\u0645 \u0648\u062E\u0644\u0651\u064A \u0627\u0644\u0628\u0627\u0642\u064A \u0639\u0644\u064A\u0646\u0627.", foot: "\u0645\u062F\u0649 \u0644\u0644\u062E\u062F\u0645\u0627\u062A \u0627\u0644\u0637\u0644\u0627\u0628\u064A\u0629", siteL: "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0648\u0642\u0639", copy: "\u0646\u0633\u062E", copied: "\u0627\u0646\u062A\u0633\u062E \u2713", lang: "English", pages: "\u0635\u0641\u062D\u0629", slides: "\u0633\u0644\u0627\u064A\u062F", from: "\u0645\u0646", to: "\u0625\u0644\u0649", k: "\u0623\u0644\u0641", soon: "\u0627\u0644\u0646\u0645\u0648\u0630\u062C \u064A\u0646\u0636\u0627\u0641 \u0642\u0631\u064A\u0628\u0627\u064B", play: "\u062A\u0634\u063A\u064A\u0644", pause: "\u0625\u064A\u0642\u0627\u0641", view: "\u062A\u0635\u0641\u062D \u0627\u0644\u0646\u0645\u0648\u0630\u062C", viewImg: "\u0639\u0631\u0636 \u0627\u0644\u062A\u0635\u0645\u064A\u0645", sample: "\u0646\u0645\u0648\u0630\u062C", ask: "\u0627\u0644\u0633\u0639\u0631 \u062D\u0633\u0628 \u0627\u0644\u0637\u0644\u0628", fromP: "\u0645\u0646 10 \u0622\u0644\u0627\u0641" },
+    en: { brand: "MADA", nServices: "Services", nPrices: "Prices", nWork: "Our work", nOrder: "How to order", heroKick: "Student & academic services", heroTitle: "MADA", heroSub: "Your university work, polished and on time", heroP: "Graduation research, reports, presentations, typing and handwriting conversion, study booklets, CVs and invitations. Clear prices, tidy delivery.", ctaOrder: "Order on Instagram", ctaPrices: "See prices", svcTitle: "Our services", svcLead: "Everything you need for your studies in one place, from a short report to a full graduation project.", prTitle: "Prices", prLead: "Prices are in Iraqi dinars and depend on the number of pages or slides.", repT: "Reports", repS: "By number of pages", preT: "Presentations", preS: "By number of slides", gradT: "Graduation research", gradP: "Two options, depending on what you need", gradA: "Typing a ready research", gradAP: "Same as report typing prices, by page count", gradB: "Research from scratch", gradBP: "Final price depends on the field and number of chapters", gradBPrice: "300,000 \u2013 500,000 IQD", prNote: "Other services (typing and handwriting conversion, booklets, CVs, invitations) are priced per request. Message us for a quote.", wkTitle: "Previous work", wkLead: "Samples of our work for each service.", ordTitle: "How to order", s1: "Message us on Instagram", s1p: "Tell us the service and the topic.", s2: "Set the details", s2p: "Number of pages or slides, and your deadline.", s3: "Get your work", s3p: "We send you the finished file on the agreed date.", igT: "Ready to work on your order", igP: "Send us a message on Instagram and leave the rest to us.", foot: "MADA Student Services", siteL: "Website", copy: "Copy", copied: "Copied \u2713", lang: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629", pages: "pages", slides: "slides", from: "", to: "\u2013", k: ",000 IQD", soon: "Sample coming soon", play: "Play", pause: "Pause", view: "View sample", viewImg: "View design", sample: "Sample", ask: "Price on request", fromP: "From 10,000 IQD" }
+  };
+  const ico = {
+    research: '<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/>',
+    report: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    pres: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/>',
+    type: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    edu: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+    cv: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M8 17c1-2 7-2 8 0"/>',
+    inv: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>'
+  };
+  const C0 = { "ig": "https://ig.me/m/mad0a_", "grad": { "ar": "300 \u2013 500 \u0623\u0644\u0641", "en": "300,000 \u2013 500,000 IQD" }, "reports": [[3, 6, 10], [7, 9, 15], [10, 15, 20], [16, 20, 25], [21, 25, 30], [26, 30, 35]], "pres": [[2, 3, 10], [4, 6, 15], [7, 9, 20], [10, 14, 25], [15, 19, 30], [20, 25, 35]], "svcs": [{ "id": "research", "ar": ["\u0628\u062D\u0648\u062B \u0627\u0644\u062A\u062E\u0631\u062C", "\u062A\u0646\u0636\u064A\u062F \u0628\u062D\u062B \u062C\u0627\u0647\u0632\u060C \u0623\u0648 \u0634\u063A\u0644 \u0627\u0644\u0628\u062D\u062B \u0643\u0627\u0645\u0644 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631."], "en": ["Graduation research", "Typing a ready research, or the full research from scratch."], "p": "grad" }, { "id": "report", "ar": ["\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631", "\u062A\u0642\u0627\u0631\u064A\u0631 \u0645\u0631\u062A\u0628\u0629 \u0648\u0645\u0646\u0633\u0642\u0629 \u0645\u0646 3 \u0625\u0644\u0649 30 \u0635\u0641\u062D\u0629."], "en": ["Reports", "Well-formatted reports from 3 to 30 pages."], "p": "from" }, { "id": "pres", "ar": ["\u0627\u0644\u0639\u0631\u0648\u0636 \u0627\u0644\u062A\u0642\u062F\u064A\u0645\u064A\u0629", "\u0633\u0644\u0627\u064A\u062F\u0627\u062A \u0628\u062A\u0635\u0645\u064A\u0645 \u0646\u0638\u064A\u0641 \u064A\u0646\u0627\u0633\u0628 \u0627\u0644\u0639\u0631\u0636 \u0642\u062F\u0627\u0645 \u0627\u0644\u0623\u0633\u062A\u0627\u0630."], "en": ["Presentations", "Clean slide designs ready to present in class."], "p": "from" }, { "id": "type", "ar": ["\u0627\u0644\u062A\u0646\u0636\u064A\u062F \u0648\u062A\u062D\u0648\u064A\u0644 \u062E\u0637 \u0627\u0644\u064A\u062F", "\u0646\u062D\u0648\u0651\u0644 \u0645\u0644\u0627\u062D\u0638\u0627\u062A\u0643 \u0627\u0644\u0645\u0643\u062A\u0648\u0628\u0629 \u0628\u062E\u0637 \u0627\u0644\u064A\u062F \u0644\u0645\u0644\u0641 \u0645\u0637\u0628\u0648\u0639 \u0645\u0631\u062A\u0628."], "en": ["Typing & handwriting", "We turn your handwritten notes into a clean typed file."], "p": "ask" }, { "id": "edu", "ar": ["\u0627\u0644\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u062A\u0639\u0644\u064A\u0645\u064A\u0629 \u0648\u0627\u0644\u0645\u062F\u0631\u0633\u064A\u0629", "\u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0645\u0644\u0627\u0632\u0645 \u0648\u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u062A\u0639\u0644\u064A\u0645\u064A\u0629 \u0644\u0644\u0645\u062F\u0631\u0633\u064A\u0646 \u0648\u0627\u0644\u0637\u0644\u0627\u0628."], "en": ["Educational & school work", "Designing study booklets and materials for teachers and students."], "p": "ask" }, { "id": "cv", "ar": ["\u0627\u0644\u0633\u064A\u0631 \u0627\u0644\u0630\u0627\u062A\u064A\u0629 CV", "\u0633\u064A\u0631\u0629 \u0630\u0627\u062A\u064A\u0629 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064A \u0623\u0648 \u0627\u0644\u0625\u0646\u0643\u0644\u064A\u0632\u064A."], "en": ["CVs", "A professional CV in Arabic or English."], "p": "ask" }, { "id": "inv", "ar": ["\u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u0627\u062A", "\u062F\u0639\u0648\u0627\u062A \u062A\u062E\u0631\u062C \u0648\u0623\u0639\u0631\u0627\u0633 \u0648\u0645\u0646\u0627\u0633\u0628\u0627\u062A \u0628\u062A\u0635\u0645\u064A\u0645 \u0623\u0646\u064A\u0642."], "en": ["Event invitations", "Elegant invitations for graduations, weddings and events."], "p": "ask" }], "works": { "research": [], "report": [{ "t": "doc", "ar": "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u0642\u0648\u0649", "en": "Force Method", "far": "\u0647\u0646\u062F\u0633\u0629", "fen": "Engineering", "lang": "EN", "pages": ["works/r1-1.jpg", "works/r1-2.jpg", "works/r1-3.jpg", "works/r1-4.jpg", "works/r1-5.jpg", "works/r1-6.jpg", "works/r1-7.jpg"] }, { "t": "doc", "ar": "\u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0625\u0646\u0634\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u0628\u0627\u0646\u064A \u0627\u0644\u0645\u062C\u0627\u0648\u0631\u0629", "en": "Construction Materials Field Study", "far": "\u0647\u0646\u062F\u0633\u0629 \u0627\u0644\u0628\u0646\u0627\u0621", "fen": "Construction Eng.", "lang": "AR", "pages": ["works/r2-1.jpg", "works/r2-2.jpg", "works/r2-3.jpg", "works/r2-4.jpg", "works/r2-5.jpg", "works/r2-6.jpg", "works/r2-7.jpg", "works/r2-8.jpg"] }, { "t": "doc", "ar": "\u0638\u0627\u0647\u0631\u0629 \u0627\u0644\u0637\u0631\u0641 \u0627\u0644\u0634\u0628\u062D\u064A", "en": "Phantom Limb Phenomena", "far": "\u0627\u0644\u0637\u0628 \u0627\u0644\u062D\u064A\u0627\u062A\u064A", "fen": "Biomedical Eng.", "lang": "EN", "pages": ["works/r3-1.jpg", "works/r3-2.jpg", "works/r3-3.jpg", "works/r3-4.jpg", "works/r3-5.jpg", "works/r3-6.jpg", "works/r3-7.jpg", "works/r3-8.jpg", "works/r3-9.jpg", "works/r3-10.jpg"] }, { "t": "doc", "ar": "\u062C\u0631\u064A\u0645\u0629 \u062A\u062C\u0641\u064A\u0641 \u0627\u0644\u0623\u0647\u0648\u0627\u0631 \u0641\u064A \u0627\u0644\u0639\u0631\u0627\u0642", "en": "Draining of the Iraqi Marshes", "far": "\u0625\u062F\u0627\u0631\u0629 \u0648\u0627\u0642\u062A\u0635\u0627\u062F", "fen": "Admin & Economics", "lang": "AR", "pages": ["works/r4-1.jpg", "works/r4-2.jpg", "works/r4-3.jpg", "works/r4-4.jpg", "works/r4-5.jpg"] }], "pres": [{ "t": "deck", "ar": "\u0645\u0639\u0645\u0627\u0631\u064A\u0629 \u0627\u0644\u062A\u062E\u0632\u064A\u0646 \u0627\u0644\u0631\u0642\u0645\u064A", "en": "The Architecture of Digital Storage", "far": "\u0641\u064A\u0632\u064A\u0627\u0621 \u0648\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A\u0627\u062A", "fen": "Physics & Electronics", "lang": "EN", "pages": ["works/p1-1.jpg", "works/p1-2.jpg", "works/p1-3.jpg", "works/p1-4.jpg", "works/p1-5.jpg", "works/p1-6.jpg", "works/p1-7.jpg", "works/p1-8.jpg", "works/p1-9.jpg", "works/p1-10.jpg", "works/p1-11.jpg", "works/p1-12.jpg", "works/p1-13.jpg", "works/p1-14.jpg", "works/p1-15.jpg"] }, { "t": "deck", "ar": "\u0627\u0644\u062A\u062D\u0643\u0645 \u0627\u0644\u062A\u0646\u0628\u0624\u064A \u0627\u0644\u0645\u0639\u0632\u0632 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A", "en": "AI-Enhanced Model Predictive Control", "far": "\u0647\u0646\u062F\u0633\u0629 \u0627\u0644\u062A\u062D\u0643\u0645", "fen": "Control Eng.", "lang": "EN", "pages": ["works/p2-1.jpg", "works/p2-2.jpg", "works/p2-3.jpg", "works/p2-4.jpg", "works/p2-5.jpg", "works/p2-6.jpg", "works/p2-7.jpg", "works/p2-8.jpg", "works/p2-9.jpg", "works/p2-10.jpg", "works/p2-11.jpg"] }, { "t": "deck", "ar": "\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u062A\u0634\u063A\u064A\u0644: \u0627\u0644\u062A\u0639\u0631\u064A\u0641 \u0648\u0627\u0644\u0623\u0647\u062F\u0627\u0641 \u0648\u0627\u0644\u0623\u0646\u0648\u0627\u0639", "en": "Operating Systems: Definitions, Goals & Types", "far": "\u062D\u0627\u0633\u0628\u0627\u062A", "fen": "Computer Science", "lang": "EN", "pages": ["works/p3-1.jpg", "works/p3-2.jpg", "works/p3-3.jpg", "works/p3-4.jpg", "works/p3-5.jpg", "works/p3-6.jpg", "works/p3-7.jpg", "works/p3-8.jpg", "works/p3-9.jpg", "works/p3-10.jpg", "works/p3-11.jpg"] }, { "t": "deck", "ar": "\u0627\u0644\u0642\u064A\u0645 \u0627\u0644\u0630\u0627\u062A\u064A\u0629 \u0641\u064A \u062A\u062D\u0633\u064A\u0646 \u0627\u0644\u062A\u0639\u0644\u0645 \u0627\u0644\u0639\u0645\u064A\u0642", "en": "Eigenvalues in Deep Learning Optimization", "far": "\u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064A", "fen": "AI & Mathematics", "lang": "EN", "pages": ["works/p4-1.jpg", "works/p4-2.jpg", "works/p4-3.jpg", "works/p4-4.jpg", "works/p4-5.jpg", "works/p4-6.jpg", "works/p4-7.jpg", "works/p4-8.jpg", "works/p4-9.jpg", "works/p4-10.jpg", "works/p4-11.jpg", "works/p4-12.jpg", "works/p4-13.jpg", "works/p4-14.jpg", "works/p4-15.jpg"] }], "type": [], "edu": [], "cv": [], "inv": [] } };
+  let C, IG, reports, pres, svcs, works;
+  const norm = (w) => Object.assign(w, { deck: w.t === "deck", img: w.pages[0], n: w.pages.length, lang: w.lang || "" });
+  apply2(JSON.parse(JSON.stringify(C0)));
+  let L = "ar", cur = "report";
+  try {
+    L = localStorage.getItem("mada-lang") || "ar";
+  } catch (e) {
+  }
+  const $ = (s) => document.querySelector(s);
+  const t = (k) => tx[L][k];
+  const num = (n) => L === "ar" ? n.toLocaleString("ar-IQ") : n;
+  const price = (n) => L === "ar" ? `${n} ${t("k")}` : `${n}${t("k")}`;
+  const row = (a, b, v, u) => `<tr><td>${L === "ar" ? `\u0645\u0646 ${a} \u0625\u0644\u0649 ${b}` : `${a}\u2013${b}`} ${t(u)}</td><td>${price(v)}</td></tr>`;
+  const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  $("#lang").addEventListener("click", () => {
+    L = L === "ar" ? "en" : "ar";
+    try {
+      localStorage.setItem("mada-lang", L);
+    } catch (e) {
+    }
+    render2();
+  });
+  $("#works").addEventListener("click", (e) => {
+    const b = e.target.closest(".wk.full");
+    if (!b) return;
+    const w = works[cur][+b.dataset.i];
+    if (w.deck) {
+      openDeck(w);
+      return;
+    }
+    $("#lbT").textContent = w[L];
+    $("#lbP").innerHTML = w.pages.map((src, i) => `<img src="${src}" alt="${i + 1}" loading="lazy">`).join("");
+    $("#lb").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#lbX").focus();
+  });
+  const closeLb = () => {
+    $("#lb").hidden = true;
+    document.body.style.overflow = "";
+    $("#lbP").innerHTML = "";
+  };
+  $("#lbX").addEventListener("click", closeLb);
+  $("#lb").addEventListener("click", (e) => {
+    if (e.target.id === "lb") closeLb();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#lb").hidden) closeLb();
+  });
+  $("#tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".tab");
+    if (!b) return;
+    cur = b.dataset.id;
+    document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.id === cur));
+    renderWorks2();
+  });
+  render2();
+  $("#cpy").addEventListener("click", async () => {
+    const b = $("#cpy");
+    try {
+      await navigator.clipboard.writeText("https://mad009a.github.io");
+    } catch (e) {
+    }
+    b.textContent = t("copied");
+    setTimeout(() => b.textContent = t("copy"), 1600);
+  });
+  window.MADA = { get C() {
+    return C;
+  }, C0, apply: apply2, render: render2, get cur() {
+    return cur;
+  } };
+  fetch("content.json?x=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((j) => {
+    if (j && !document.body.classList.contains("editing")) {
+      apply2(j);
+      render2();
+    }
+  }).catch(() => {
+  });
+  {
+    let setPP2 = function() {
+      $("#dkPP").innerHTML = playing ? icPause : icPlay;
+      $("#dkPP").setAttribute("aria-label", t(playing ? "pause" : "play"));
+    }, segs2 = function() {
+      [...$("#dkS").children].forEach((s, k) => {
+        s.classList.toggle("done", k < i);
+        s.firstChild.style.transform = k < i ? "none" : "scaleX(0)";
+      });
+    }, tick2 = function() {
+      var _a;
+      cancelAnimationFrame(raf);
+      if (!playing) return;
+      const seg = (_a = $("#dkS").children[i]) == null ? void 0 : _a.firstChild;
+      const f = () => {
+        const p = Math.min(1, (performance.now() - t0) / DUR);
+        if (seg) seg.style.transform = `scaleX(${p})`;
+        if (p >= 1) {
+          go2(i + 1, 1);
+        } else raf = requestAnimationFrame(f);
+      };
+      raf = requestAnimationFrame(f);
+    }, slideEl2 = function(n) {
+      const src = D.pages[n], bx = [];
+      const el = document.createElement("div");
+      el.className = "sl";
+      el.innerHTML = `<div class="sbg" style="background-image:url('${bx.length ? src.replace(".jpg", "b.jpg") : src}')"></div>` + bx.map(([x, y, w, h], k) => {
+        const px = w < 100 ? x / (100 - w) * 100 : 0, py = h < 100 ? y / (100 - h) * 100 : 0, big = w * h > 900, typ = k === 0 && y < 25 && w > h * 3 ? "tt" : big ? "im" : "up";
+        return `<div class="el ${typ}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-image:url('${src}');background-size:${100 / w * 100}% ${100 / h * 100}%;background-position:${px}% ${py}%;--k:${k}"></div>`;
+      }).join("");
+      el.dataset.n = bx.length;
+      return el;
+    }, go2 = function(n, dir) {
+      var _a;
+      if (!D) return;
+      n = (n + D.n) % D.n;
+      const old = st.querySelector(".sl.cur");
+      const el = slideEl2(n);
+      el.style.setProperty("--dir", (L === "ar" ? -1 : 1) * dir);
+      if (old) {
+        old.classList.remove("cur");
+        old.classList.add("out");
+        old.style.setProperty("--dir", (L === "ar" ? -1 : 1) * dir);
+        setTimeout(() => old.remove(), RM ? 0 : 900);
+      }
+      st.appendChild(el);
+      el.offsetWidth;
+      el.classList.add("cur");
+      i = n;
+      $("#dkN").textContent = `${i + 1} / ${D.n}`;
+      segs2();
+      [...$("#dkTh").children].forEach((b, k) => b.classList.toggle("on", k === i));
+      (_a = $("#dkTh").children[i]) == null ? void 0 : _a.scrollIntoView({ block: "nearest", inline: "center", behavior: RM ? "auto" : "smooth" });
+      for (const k of [1, 2]) {
+        const q = D.pages[n + k];
+        if (q) {
+          const a = new Image();
+          a.src = q;
+          const bb = new Image();
+          bb.src = q.replace(".jpg", "b.jpg");
+        }
+      }
+      DUR = 3800 + +el.dataset.n * 260;
+      t0 = performance.now();
+      tick2();
+    };
+    var setPP = setPP2, segs = segs2, tick = tick2, slideEl = slideEl2, go = go2;
+    let DUR = 4200;
+    const dk = $("#dk"), st = $("#dkSt"), RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let D = null, i = 0, tm = null, playing = true, t0 = 0, raf = 0, cnt = 0;
+    const icPlay = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>', icPause = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+    const BX = { "p1-1": [[40.47, 17.36, 12.89, 11.67], [40.62, 29.58, 36.56, 11.81], [40.62, 41.67, 50.39, 14.03]], "p1-10": [[4.22, 15.83, 21.72, 13.61], [27.58, 17.36, 7.73, 10], [37.11, 15.83, 30.7, 13.47], [67.89, 15.83, 25.86, 13.61], [0, 32.08, 100, 45.14]], "p1-11": [[5.31, 3.06, 75.31, 9.31], [5.16, 12.64, 69.69, 6.94], [5.55, 19.31, 28.12, 26.67], [35.86, 19.31, 14.3, 6.67], [66.02, 19.31, 27.81, 26.67], [35.86, 25.83, 24.84, 20.28], [5.55, 45.97, 81.25, 7.22], [12.73, 54.31, 74.61, 41.39]], "p1-12": [[4.14, 10.83, 42.66, 7.92], [49.92, 11.53, 49.61, 52.36], [3.91, 20.56, 44.14, 16.25], [3.91, 37.22, 45.23, 16.39], [7.73, 55.42, 41.72, 14.86], [50.08, 64.03, 49.45, 21.94], [4.06, 71.11, 43.75, 16.25]], "p1-13": [[3.98, 7.64, 49.38, 8.47], [4.06, 18.06, 64.45, 6.81], [3.83, 26.67, 25.55, 39.58], [31.17, 26.67, 30.78, 39.44], [63.83, 26.53, 35.39, 39.58], [3.98, 69.86, 60.08, 19.17], [64.61, 69.86, 31.17, 23.06]], "p1-14": [[4.06, 7.08, 60.31, 8.47], [3.75, 25.97, 92.19, 42.5]], "p1-15": [[5.94, 16.53, 21.64, 13.33], [27.81, 24.17, 43.75, 45]], "p1-2": [[4.14, 13.33, 83.59, 9.31], [3.98, 31.39, 92.03, 41.39], [4.06, 75.97, 85.47, 10.83]], "p1-3": [[4.92, 3.75, 3.52, 5.97], [7.73, 10.42, 34.53, 11.11], [50.94, 11.25, 47.58, 76.81], [11.25, 25.69, 27.58, 39.86]], "p1-4": [[26.72, 7.22, 46.72, 11.11], [9.61, 25.56, 72.03, 16.25], [4.77, 53.19, 90.47, 43.19], [91.88, 47.36, 3.44, 5.69]], "p1-5": [[4.84, 3.61, 90.47, 56.25], [9.69, 69.86, 78.67, 16.25]], "p1-6": [[3.98, 6.53, 66.88, 8.47], [3.98, 15.56, 76.88, 6.94], [3.91, 23.61, 26.8, 73.61], [30.86, 23.33, 64.45, 75.14]], "p1-7": [[30.63, 22.22, 4.45, 7.78], [43.44, 23.33, 21.88, 35], [67.66, 23.61, 28.28, 35], [22.5, 32.5, 3.67, 5.42], [7.89, 87.78, 4.84, 6.67]], "p1-8": [[49.22, 7.78, 49.06, 9.58], [0, 17.92, 51.64, 67.5], [58.91, 17.64, 32.5, 22.5], [58.83, 42.5, 32.66, 53.47]], "p1-9": [[3.98, 9.44, 51.95, 8.19], [3.98, 19.44, 85.86, 25.56], [1.72, 46.81, 92.89, 43.47]], "p2-1": [[0, 0, 62.73, 38.47], [87.58, 10.14, 3.67, 5.42], [63.91, 29.44, 22.58, 9.03], [4.45, 39.72, 55.16, 9.03], [77.81, 48.19, 22.19, 51.81], [6.33, 58.33, 32.73, 10.69], [6.33, 79.86, 18.28, 10.56]], "p2-10": [[32.03, 17.78, 35.7, 10.83], [11.72, 31.25, 76.64, 37.36], [3.91, 87.5, 3.75, 5.42], [92.5, 87.5, 3.59, 5.42]], "p2-11": [[87.5, 10.14, 3.75, 5.42], [13.36, 40.97, 64.61, 18.75], [77.81, 48.19, 22.19, 51.81]], "p2-2": [[3.98, 7.64, 79.38, 8.75], [3.83, 31.81, 41.56, 14.17], [49.69, 39.58, 45.47, 32.08], [3.67, 45.83, 40.31, 34.58]], "p2-3": [[42.27, 3.33, 55.86, 12.64]], "p2-4": [[10.94, 13.19, 54.61, 15.56], [84.22, 20.83, 10.08, 33.19], [10.94, 32.22, 67.11, 15.69], [10.94, 51.39, 40.16, 30], [57.03, 59.58, 9.69, 19.72], [66.88, 57.36, 22.89, 23.89], [51.41, 63.89, 5.78, 7.22], [3.59, 85.28, 90.7, 7.64]], "p2-5": [[16.8, 4.03, 64.61, 16.11]], "p2-6": [[2.89, 6.81, 92.03, 11.81], [3.05, 19.44, 86.09, 13.61], [2.5, 33.89, 87.34, 16.81], [93.98, 34.03, 3.67, 5.83], [5.08, 51.39, 40.55, 13.61], [54.3, 52.5, 38.91, 14.31], [2.5, 65.69, 38.75, 25.28], [93.91, 85.28, 3.75, 5.69]], "p2-7": [[2.34, 5.28, 87.81, 34.44], [50, 53.33, 5.7, 25], [91.95, 53.33, 3.44, 20.83], [11.25, 58.75, 27.81, 9.72], [57.19, 56.25, 32.89, 15.28], [2.66, 73.06, 47.5, 5.14], [4.61, 80.69, 22.81, 13.47], [34.38, 84.72, 16.41, 9.44], [64.3, 84.72, 16.95, 9.44]], "p2-8": [[1.72, 4.31, 42.27, 12.36], [60.7, 3.89, 36.64, 14.17], [1.64, 19.03, 38.36, 42.92], [53.67, 23.33, 40.31, 6.53], [64.06, 37.22, 6.17, 37.36], [71.33, 40.69, 13.2, 29.86], [47.73, 49.44, 3.12, 12.36], [3.28, 84.17, 40.23, 6.94], [64.53, 83.33, 19.45, 6.11]], "p2-9": [[20.08, 13.47, 3.83, 5.56], [29.53, 12.08, 13.05, 8.47], [48.12, 13.47, 3.91, 5.69], [57.66, 11.94, 12.81, 8.61], [76.09, 13.47, 3.91, 5.56]], "p3-1": [[22.58, 18.47, 56.48, 25.28], [39.14, 48.47, 21.41, 9.03], [23.59, 70.14, 53.67, 10.28]], "p3-10": [[34.61, 20.83, 27.27, 9.31], [18.83, 31.53, 64.14, 47.78]], "p3-11": [[33.44, 29.72, 35.08, 16.39], [38.12, 46.67, 24.77, 19.86], [36.25, 66.67, 29.22, 7.78]], "p3-2": [[2.27, 3.33, 5, 94.03], [32.42, 8.61, 36.17, 11.25]], "p3-3": [[26.64, 4.31, 46.17, 19.86]], "p3-4": [[21.95, 2.5, 61.25, 18.75], [5.31, 80.69, 89.3, 14.72]], "p3-5": [[7.73, 12.64, 83.75, 26.67], [7.97, 39.03, 40.86, 42.92], [51.25, 39.17, 39.45, 24.03]], "p3-6": [[2.19, 88.89, 4.92, 7.78]], "p3-7": [[5.16, 4.86, 90.94, 23.19]], "p3-8": [[94.61, 52.92, 2.89, 7.22]], "p3-9": [[7.34, 7.78, 81.02, 30.42], [7.5, 37.92, 83.52, 35.42], [7.5, 73.33, 84.45, 17.78]], "p4-1": [[22.81, 31.94, 54.14, 10.28], [21.09, 41.94, 58.91, 10], [36.09, 62.5, 26.02, 37.22]], "p4-10": [[29.84, 2.64, 43.75, 13.19], [3.91, 18.47, 56.17, 53.19], [65.08, 42.08, 32.81, 47.64]], "p4-11": [], "p4-12": [[4.22, 31.53, 88.98, 14.03], [21.88, 54.58, 61.72, 38.33]], "p4-13": [[34.92, 3.19, 26.8, 13.61]], "p4-14": [[39.06, 3.19, 21.88, 13.47]], "p4-15": [[11.02, 0, 32.97, 34.72], [71.02, 25.97, 21.72, 9.03], [18.52, 39.17, 67.73, 27.64], [11.09, 70.56, 5.31, 8.19], [87.42, 70.14, 5.31, 8.47]], "p4-2": [[34.06, 3.19, 30.31, 13.61], [4.22, 22.22, 72.42, 69.86], [77.19, 36.67, 21.64, 40.69]], "p4-3": [[13.91, 4.03, 75.39, 13.19], [8.98, 48.06, 19.84, 10.14], [3.91, 58.19, 43.05, 20.28]], "p4-4": [[20.39, 3.33, 63.59, 13.19], [14.77, 17.5, 37.66, 12.22], [14.77, 31.53, 64.69, 26.53], [16.41, 59.44, 44.77, 17.64], [14.77, 78.75, 71.95, 7.78]], "p4-5": [[18.2, 3.47, 63.75, 13.19], [1.56, 16.53, 89.38, 26.53], [1.41, 42.92, 93.36, 27.92]], "p4-6": [[12.73, 3.33, 74.53, 13.19], [88.44, 18.89, 6.8, 33.19], [21.33, 36.25, 57.97, 15.56]], "p4-7": [[5.78, 60.97, 34.06, 30.97], [54.14, 57.92, 41.64, 30.69], [45.94, 88.33, 12.34, 8.75]], "p4-8": [[19.84, 3.89, 44.92, 12.36]], "p4-9": [[17.19, 4.86, 67.27, 13.19], [8.67, 23.47, 30.86, 17.08], [45.7, 22.5, 43.83, 77.5], [7.19, 43.61, 37.58, 32.78]] };
+    window.openDeck = (w) => {
+      D = w;
+      i = 0;
+      cnt = 0;
+      playing = false;
+      st.innerHTML = "";
+      $("#dkT").textContent = w[L];
+      $("#dkS").innerHTML = w.pages.map(() => "<i><b></b></i>").join("");
+      $("#dkTh").innerHTML = w.pages.map((src, k) => `<button type="button" data-k="${k}" aria-label="${k + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join("");
+      setPP2();
+      dk.hidden = false;
+      document.body.style.overflow = "hidden";
+      go2(0, 1);
+      $("#dkX").focus();
+    };
+    const close = () => {
+      dk.hidden = true;
+      cancelAnimationFrame(raf);
+      document.body.style.overflow = "";
+      st.innerHTML = "";
+      D = null;
+    };
+    $("#dkX").addEventListener("click", close);
+    $("#dkNx").addEventListener("click", () => go2(i + 1, 1));
+    $("#dkP").addEventListener("click", () => go2(i - 1, -1));
+    $("#dkPP").addEventListener("click", () => {
+      var _a;
+      playing = !playing;
+      setPP2();
+      if (playing) {
+        const seg = (_a = $("#dkS").children[i]) == null ? void 0 : _a.firstChild;
+        const m = seg && +(seg.style.transform.match(/[\d.]+/) || [0])[0] || 0;
+        t0 = performance.now() - m * DUR;
+        tick2();
+      } else cancelAnimationFrame(raf);
+    });
+    $("#dkTh").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (b) go2(+b.dataset.k, +b.dataset.k >= i ? 1 : -1);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (dk.hidden) return;
+      if (e.key === "Escape") close();
+      const nx = L === "ar" ? "ArrowLeft" : "ArrowRight", pv = L === "ar" ? "ArrowRight" : "ArrowLeft";
+      if (e.key === nx) go2(i + 1, 1);
+      if (e.key === pv) go2(i - 1, -1);
+      if (e.key === " ") {
+        e.preventDefault();
+        $("#dkPP").click();
+      }
+    });
+    let sx = null;
+    st.addEventListener("pointerdown", (e) => sx = e.clientX);
+    st.addEventListener("pointerup", (e) => {
+      if (sx == null) return;
+      const dx = e.clientX - sx;
+      sx = null;
+      if (Math.abs(dx) > 40) {
+        const fwd = L === "ar" ? dx > 0 : dx < 0;
+        go2(i + (fwd ? 1 : -1), fwd ? 1 : -1);
+      }
+    });
+    const cyc = /* @__PURE__ */ new Map();
+    const start = (c) => {
+      if (true) return;
+      const imgs = [...c.querySelectorAll(".cyc img")], bar2 = c.querySelector(".bar2");
+      imgs.forEach((m) => {
+        if (m.dataset.src) {
+          m.src = m.dataset.src;
+          m.removeAttribute("data-src");
+        }
+      });
+      let k = 0;
+      const step = () => {
+        imgs[k].classList.remove("on");
+        k = (k + 1) % imgs.length;
+        imgs[k].classList.add("on");
+        bar2.style.transition = "none";
+        bar2.style.transform = "scaleX(0)";
+        requestAnimationFrame(() => {
+          bar2.style.transition = "transform 1.6s linear";
+          bar2.style.transform = "scaleX(1)";
+        });
+      };
+      step();
+      cyc.set(c, setInterval(step, 1600));
+    };
+    const stop = (c) => {
+      clearInterval(cyc.get(c));
+      cyc.delete(c);
+    };
+    const NOCYC = true;
+    $("#works").addEventListener("pointerover", (e) => {
+      const c = e.target.closest(".deckc");
+      if (c && e.pointerType === "mouse") start(c);
+    });
+    $("#works").addEventListener("pointerout", (e) => {
+      const c = e.target.closest(".deckc");
+      if (c && !c.contains(e.relatedTarget)) stop(c);
+    });
+    if (matchMedia("(hover:none)").matches) {
+      const vio = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? start(e.target) : stop(e.target)), { threshold: 0.6 });
+      new MutationObserver(() => {
+        cyc.forEach((v, c) => {
+          if (!c.isConnected) stop(c);
+        });
+        document.querySelectorAll(".deckc").forEach((c) => vio.observe(c));
+      }).observe($("#works"), { childList: true });
+    }
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  const rv = (sel, step = 1) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add("rv");
+    el.style.setProperty("--d", i % 6 * step);
+    io.observe(el);
+  });
+  rv(".band h2");
+  rv(".lead");
+  rv(".svc");
+  rv(".tbl");
+  rv(".note");
+  rv(".step");
+  rv(".igb .wrap>*");
+  rv(".tabs");
+  document.querySelectorAll(".steps").forEach((x) => io.observe(x));
+  const rowIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) {
+      [...e.target.querySelectorAll("tr")].forEach((r, i) => {
+        r.classList.add("rv");
+        r.style.setProperty("--d", i);
+        requestAnimationFrame(() => requestAnimationFrame(() => r.classList.add("in")));
+      });
+      rowIO.unobserve(e.target);
+    }
+  }), { threshold: 0.2 });
+  document.querySelectorAll(".tbl tbody").forEach((b) => rowIO.observe(b));
+  const hero = $(".hero");
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", e.clientX - r.left + "px");
+    hero.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+  const stg = $(".stage");
+  hero.addEventListener("pointermove", (e) => {
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    stg.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+  });
+  hero.addEventListener("pointerleave", () => stg.style.transform = "");
+  stg.style.transition = "transform .4s ease-out";
+  $("#svcGrid").addEventListener("pointermove", (e) => {
+    const c = e.target.closest(".svc");
+    if (!c) return;
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty("--x", x + "px");
+    c.style.setProperty("--y", y + "px");
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) c.style.transform = `perspective(700px) rotateY(${(x / r.width - 0.5) * 8}deg) rotateX(${-(y / r.height - 0.5) * 8}deg) translateY(-4px)`;
+  });
+  $("#svcGrid").addEventListener("pointerout", (e) => {
+    const c = e.target.closest(".svc");
+    if (c && !c.contains(e.relatedTarget)) c.style.transform = "";
+  });
+  const bar = $(".bar"), prog = $("#prog"), secs = [...document.querySelectorAll("section[id]")], links = [...document.querySelectorAll(".nav a")];
+  const onScroll = () => {
+    const h = document.documentElement, y = h.scrollTop;
+    bar.classList.toggle("sc", y > 20);
+    prog.style.transform = `scaleX(${y / (h.scrollHeight - h.clientHeight) || 0})`;
+    let cur2 = "";
+    secs.forEach((s) => {
+      if (s.getBoundingClientRect().top < 120) cur2 = s.id;
+    });
+    links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur2));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  const done = () => document.body.classList.remove("loading");
+  if (document.readyState === "complete") setTimeout(done, 900);
+  else addEventListener("load", () => setTimeout(done, 700));
+  setTimeout(done, 2500);
 }
 </script>
 <style>
@@ -465,7 +749,7 @@ if(document.readyState==='complete')setTimeout(done,900);else addEventListener('
 {
 const has=()=>{try{return!!localStorage.getItem('mada_tok')}catch(e){return false}};
 const fab=document.getElementById('efab');let loaded=false;
-const go=()=>{const ed=location.hash==='#edit';fab.hidden=!has()||ed;if(!ed)return;if(window.MADA_ADMIN)return MADA_ADMIN.open();if(loaded)return;loaded=true;const s=document.createElement('script');s.src='admin.js?v=3';document.body.appendChild(s)};
+const go=()=>{const ed=location.hash==='#edit';fab.hidden=!has()||ed;if(!ed)return;if(window.MADA_ADMIN)return MADA_ADMIN.open();if(loaded)return;loaded=true;const s=document.createElement('script');s.src='admin.js?v=4';document.body.appendChild(s)};
 addEventListener('hashchange',go);addEventListener('storage',go);go();
 let n=0,t0=0;document.getElementById('foot').addEventListener('click',e=>{const t=Date.now();n=t-t0<1200?n+1:1;t0=t;if(n>=5){n=0;e.preventDefault();location.hash='edit'}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
